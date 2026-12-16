@@ -1,6 +1,13 @@
 /* Gravity Lab service worker: the app shell is kept for offline use; everything else is cached as it is used. */
 const VERSION = "gl-__BUILD__";
-const SHELL = ["./", "./index.html", "./manifest.webmanifest", "./icons/icon-192.png", "./icons/icon-512.png"];
+const SHELL = [
+  "./",
+  "./index.html",
+  "./manifest.webmanifest",
+  "./icons/icon-192.png",
+  "./icons/icon-512.png",
+  "./tuyet-roi.js",
+];
 
 self.addEventListener("install", (event) => {
   event.waitUntil(
