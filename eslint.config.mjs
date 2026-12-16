@@ -12,6 +12,8 @@ export default tseslint.config(
       "dist/**",
       ".output/**",
       "node_modules/**",
+      // copied verbatim from jemappellehuong.com (assets/js/tuyet-roi.js); kept identical there, not linted here
+      "public/tuyet-roi.js",
     ],
   },
   js.configs.recommended,
