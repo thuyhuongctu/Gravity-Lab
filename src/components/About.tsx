@@ -90,7 +90,7 @@ export function About() {
           <p className="mt-3 text-sm text-muted">
             {forPlay(
               tr("Cần Thơ · Việt Nam", "Can Tho · Việt Nam"),
-              tr("Khoa Kinh tế, Đại học Cần Thơ · Việt Nam", "School of Economics, Can Tho University · Việt Nam"),
+              tr("Trường Kinh tế, Đại học Cần Thơ · Việt Nam", "School of Economics, Can Tho University · Việt Nam"),
             )}
           </p>
           <p className="mt-4 text-[15px] leading-relaxed">
