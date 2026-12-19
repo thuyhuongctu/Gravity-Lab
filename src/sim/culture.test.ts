@@ -6,7 +6,6 @@ import {
   ORIGINAL_FOUR,
   commonLanguage,
   cultureFactor,
-  distanceEquivalent,
   kogutSingh,
   rankShift,
   ranking,
@@ -58,12 +57,12 @@ test("shared official language", () => {
   assert.equal(commonLanguage("SGP", "CHN"), 1);
 });
 
-test("the cultural term and its distance equivalent agree", () => {
-  const cd = 2;
-  const delta = -0.2;
-  const gamma = 0.9;
-  const k = distanceEquivalent(cd, delta, gamma);
-  close(k ** -gamma, cultureFactor(cd, 0, delta, 0));
-  assert.ok(k > 1);
-  close(distanceEquivalent(cd, 0, gamma), 1);
+test("the cultural term is exp(δ·CD + λ·Lang)", () => {
+  close(cultureFactor(2, 0, -0.2, 0.4), Math.exp(-0.4));
+  close(cultureFactor(0, 1, -0.2, 0.4), Math.exp(0.4));
+});
+
+test("scores match the Hofstede data matrix for the corrected countries", () => {
+  assert.equal(CULTURE.find((c) => c.id === "MYS")!.s[0], 104);
+  assert.equal(CULTURE.find((c) => c.id === "AUS")!.s[0], 38);
 });

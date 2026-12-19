@@ -20,7 +20,7 @@ thể chế, kinh tế.
 
 | Giai đoạn | Nội dung | Trạng thái |
 |---|---|---|
-| **1. Khoảng cách văn hóa (Hofstede)** | Bài riêng trong phòng FDI: chọn chiều Hofstede, tính chỉ số Kogut–Singh từng bước, xem thứ hạng đối tác đổi khi đổi chiều, quy khoảng cách văn hóa ra km tương đương trong phương trình trọng lực; hướng dẫn tự tính bằng Excel, Stata. | **Đã làm** (nhánh này) |
+| **1. Khoảng cách văn hóa (Hofstede)** | Bài riêng trong phòng FDI: chọn chiều Hofstede, tính chỉ số Kogut–Singh từng bước, xem thứ hạng đối tác đổi khi đổi chiều, đặt khoảng cách địa lý và văn hóa trên hai trục riêng, đưa chỉ số vào phương trình trọng lực; hướng dẫn tự tính bằng Excel, Stata. | **Đã làm** (nhánh này) |
 | **2. Ngôn ngữ** | Biến chung ngôn ngữ chính thức đã có trong bài 1. Mở rộng: ngôn ngữ mẹ đẻ, ngôn ngữ được nói, phiên dịch (Melitz & Toubal, 2014); dữ liệu CEPII. | Kế tiếp |
 | **3. Khoảng cách thể chế và kinh tế** | Tương tự bài 1, với WGI và chênh lệch GDP bình quân đầu người; so sánh với Phan & Do (2019). | Kế tiếp |
 | **4. Gravity cấu trúc cho chính sách thương mại** | Hiệu ứng cố định nước xuất–năm, nhập–năm và cặp nước; ước lượng tác động FTA (EVFTA, CPTPP, RCEP); phân tích kịch bản chính sách. Bài thực hành cho KT793. | Kế tiếp |
@@ -34,6 +34,8 @@ thể chế, kinh tế.
 - **Bản giảng dạy (miễn phí)**: giữ mọi bài cơ bản, chạy ngoại tuyến, không tài khoản.
 - **Bản nâng cao (thương mại, cân nhắc)**: bộ dữ liệu lớn hơn, xuất báo cáo CBA, lớp GIS. Chỉ quyết định sau khi
   thống nhất quyền sở hữu với Trường (mục dưới).
+- **Dữ liệu Hofstede**: trang geerthofstede.com cho nhà nghiên cứu dùng không cần xin phép, nhưng **dùng thương mại
+  phải liên hệ** chủ dữ liệu. Bản thương mại cần xin phép trước, hoặc bỏ bộ điểm này.
 
 ## Tên miền, sở hữu và hợp tác với Đại học Cần Thơ
 
@@ -51,4 +53,4 @@ thể chế, kinh tế.
 1. Gửi thầy xem bài «Văn hóa Hofstede» (phòng FDI) sau khi gộp nhánh và triển khai.
 2. Điền file Excel đăng ký 2027 của CTU khi có thông báo.
 3. Chọn tên miền mới và bên đứng tên trên Google Play.
-4. Kiểm lại điểm Hofstede với nguồn gốc (Hofstede, Hofstede & Minkov, 2010) trước khi dùng trong nghiên cứu.
+4. ~~Kiểm lại điểm Hofstede với nguồn gốc~~: đã đối chiếu với bảng dữ liệu trên geerthofstede.com ngày 19/12/2026, sửa Úc (PDI 38) và Ma-lai-xi-a (PDI 104).
