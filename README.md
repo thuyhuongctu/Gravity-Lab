@@ -36,7 +36,7 @@ Gravity Lab is a bilingual teaching app for the gravity model in international e
 | **Story**          | Flies through nine 3D scenes, from Newton's apple (1666) to FDI into Viet Nam. Lumina can guide the tour scene by scene, or the learner explores freely. |
 | **Orbit**          | Launches bodies in an N-body simulator of Newton's law, where the distance exponent is fixed at 2 (Newton, 1687/1999).                                   |
 | **Trade**          | Drags the distance elasticity γ on a world map, a plane or a globe and watches Viet Nam's trade flows re-route (Tinbergen, 1962).                        |
-| **FDI**            | Reads the published coefficients for FDI into Viet Nam (Phan & Do, 2019), runs impact scenarios and case files, and views FDI by sector.                 |
+| **FDI**            | Reads the published coefficients for FDI into Viet Nam (Phan & Do, 2019), runs impact scenarios and case files, views FDI by sector, and computes Hofstede cultural distance (Kogut & Singh, 1988) step by step.                 |
 | **Formula bridge** | Walks seven interactive steps from F = G·m₁m₂/r² to the FDI specification, including simulations of multilateral resistance and of OLS versus PPML.      |
 | **Pro (free)**     | Loads a CSV panel or the bundled Viet Nam FDI panel, estimates OLS and PPML on the device, runs six model checks and exports a Word or LaTeX table.      |
 | **Me**             | Keeps story progress and settings, and offers six self-marked exercises with a teacher mode.                                                             |

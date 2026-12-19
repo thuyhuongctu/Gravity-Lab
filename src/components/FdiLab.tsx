@@ -44,8 +44,9 @@ import { ProDiagnostics } from "@/components/ProDiagnostics";
 import { LuminaExplain } from "@/components/LuminaExplain";
 import { explainEstimate } from "@/sim/explain";
 import { PLAY_APP } from "@/lib/play-app";
+import { CultureDock, CultureStage, useCultureState } from "@/components/CultureLab";
 
-export type LabPanel = "coef" | "sim" | "ppml" | "data" | "sector" | "case";
+export type LabPanel = "coef" | "sim" | "ppml" | "data" | "sector" | "case" | "culture";
 
 function num(n: number, digits = 2): string {
   return fmt(n, digits);
@@ -159,6 +160,7 @@ export function useLabState() {
     setCaseStep(step);
   };
   const [fdiMode, setFdiMode] = useState<FdiMode>("disb");
+  const culture = useCultureState();
   const [model, setModel] = useState(7);
   const [a, setA] = useState("JPN");
   const [b, setB] = useState("DEU");
@@ -271,6 +273,7 @@ export function useLabState() {
   return {
     panel,
     setPanel,
+    culture,
     caseId,
     caseStep,
     setCase,
@@ -352,6 +355,7 @@ export function FdiStage({ lab, lead }: { lab: LabState; lead?: ReactNode }) {
       {lab.panel === "ppml" ? <PpmlStage lab={lab} /> : null}
       {lab.panel === "data" ? <DataStage lab={lab} /> : null}
       {lab.panel === "sector" ? <SectorStage lab={lab} /> : null}
+      {lab.panel === "culture" ? <CultureStage c={lab.culture} /> : null}
       {lab.panel === "case" ? (
         <CaseFile
           key={lab.caseId}
@@ -1072,6 +1076,9 @@ export function FdiDock({ lab }: { lab: LabState }) {
         <Chip flat active={lab.panel === "sector"} onClick={() => lab.setPanel("sector")}>
           {tr("Theo ngành 2025", "By sector 2025")}
         </Chip>
+        <Chip flat active={lab.panel === "culture"} onClick={() => lab.setPanel("culture")}>
+          {tr("Văn hóa Hofstede", "Hofstede culture")}
+        </Chip>
         <Chip flat active={lab.panel === "data"} onClick={() => lab.setPanel("data")}>
           {tr("Dữ liệu của bạn", "Your data")}
         </Chip>
@@ -1083,6 +1090,7 @@ export function FdiDock({ lab }: { lab: LabState }) {
       {lab.panel === "sim" ? <SimDock lab={lab} /> : null}
       {lab.panel === "data" ? <DataDock lab={lab} /> : null}
       {lab.panel === "sector" ? <SectorBars mode={lab.fdiMode} setMode={lab.setFdiMode} /> : null}
+      {lab.panel === "culture" ? <CultureDock c={lab.culture} /> : null}
       {lab.panel === "ppml" ? (
         <p className="text-sm text-muted">
           {tr(
@@ -1096,6 +1104,8 @@ export function FdiDock({ lab }: { lab: LabState }) {
           ? CITE_2008
           : lab.panel === "case"
             ? `${CITE_2008} ${CITE_2019}`
+            : lab.panel === "culture"
+              ? "Kogut & Singh (1988); Hofstede, Hofstede & Minkov (2010); Shenkar (2001); Beugelsdijk et al. (2018); Guiso et al. (2009); Melitz (2008); Melitz & Toubal (2014)."
             : lab.panel === "data"
               ? tr(
                   "Santos Silva và Tenreyro (2006). File chỉ được đọc trên máy này.",
