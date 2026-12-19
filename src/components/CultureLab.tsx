@@ -8,7 +8,6 @@ import {
   commonLanguage,
   cultureFactor,
   cultureOf,
-  distanceEquivalent,
   kogutSingh,
   rankShift,
   ranking,
@@ -25,7 +24,6 @@ export function useCultureState() {
   const [partner, setPartner] = useState("JPN");
   const [delta, setDelta] = useState(-0.2);
   const [lambda, setLambda] = useState(0.4);
-  const [gamma, setGamma] = useState(0.9);
   const toggle = (d: DimId) =>
     setDims((cur) =>
       cur.includes(d)
@@ -42,8 +40,6 @@ export function useCultureState() {
     setDelta,
     lambda,
     setLambda,
-    gamma,
-    setGamma,
   };
 }
 
@@ -68,8 +64,6 @@ export function CultureStage({ c }: { c: CultureState }) {
   const pair = kogutSingh(HOME, c.partner, c.dims);
   const lang = commonLanguage(HOME, c.partner);
   const factor = cultureFactor(pair.cd, lang, c.delta, c.lambda);
-  const k = distanceEquivalent(pair.cd, c.delta, c.gamma);
-  const km = kmFromHanoi(c.partner);
   const vn = cultureOf(HOME)!;
   const pc = cultureOf(c.partner)!;
   const none = c.dims.length === 0;
@@ -204,7 +198,9 @@ export function CultureStage({ c }: { c: CultureState }) {
             </table>
           </div>
 
-          <div className="grid gap-3 sm:grid-cols-2">
+          <TwoDistances rank={rank} partner={c.partner} onPick={c.setPartner} />
+
+          <div className="grid gap-3">
             <div className="noir-card rounded-[22px] px-4 py-3.5">
               <p className="text-xs text-mist">
                 {tr(
@@ -224,18 +220,6 @@ export function CultureStage({ c }: { c: CultureState }) {
                 {tr(
                   `exp(${fmt(c.delta, 2)} × ${fmt(pair.cd, 2)}${lang ? ` + ${fmt(c.lambda, 2)}` : ""}), so với một đối tác không cách biệt văn hóa và không chung ngôn ngữ. ${lang ? "Có chung ngôn ngữ chính thức." : "Không chung ngôn ngữ chính thức."}`,
                   `exp(${fmt(c.delta, 2)} × ${fmt(pair.cd, 2)}${lang ? ` + ${fmt(c.lambda, 2)}` : ""}), against a partner with no cultural gap and no shared language. ${lang ? "They share an official language." : "No shared official language."}`,
-                )}
-              </p>
-            </div>
-            <div className="noir-card rounded-[22px] px-4 py-3.5">
-              <p className="text-xs text-mist">
-                {tr("Quy ra khoảng cách địa lý", "In geographic distance")}
-              </p>
-              <p className="glow-clay mt-1 font-serif text-3xl text-clay">×{fmt(k, 2)}</p>
-              <p className="mt-1 text-sm text-mist">
-                {tr(
-                  `Khoảng cách văn hóa làm giảm dòng chảy như thể ${nameOf(c.partner)} ở xa gấp ${fmt(k, 2)} lần: ${fmtInt(km)} km thành khoảng ${fmtInt(km * k)} km (γ = ${fmt(c.gamma, 2)}).`,
-                  `Cultural distance cuts the flow as if ${nameOf(c.partner)} were ${fmt(k, 2)} times farther away: ${fmtInt(km)} km becomes about ${fmtInt(km * k)} km (γ = ${fmt(c.gamma, 2)}).`,
                 )}
               </p>
             </div>
@@ -280,6 +264,171 @@ export function CultureStage({ c }: { c: CultureState }) {
           </li>
         </ol>
       </details>
+    </div>
+  );
+}
+
+/** Geographic and cultural distance on two separate axes: they are different dimensions, not one in disguise. */
+function TwoDistances({
+  rank,
+  partner,
+  onPick,
+}: {
+  rank: Array<{ id: string; cd: number }>;
+  partner: string;
+  onPick: (id: string) => void;
+}) {
+  const W = 600;
+  const H = 300;
+  const L = 48;
+  const R = 40;
+  const T = 16;
+  const B = 40;
+  const pts = rank.map((r) => ({ ...r, km: kmFromHanoi(r.id) }));
+  const maxKm = Math.ceil(Math.max(...pts.map((p) => p.km)) / 2000) * 2000;
+  const maxCd = Math.max(1, Math.ceil(Math.max(...pts.map((p) => p.cd))));
+  const x = (km: number) => L + (km / maxKm) * (W - L - R);
+  const y = (cd: number) => H - B - (cd / maxCd) * (H - T - B);
+  const xTicks = Array.from({ length: maxKm / 2000 + 1 }, (_, i) => i * 2000);
+  const yTicks = Array.from({ length: maxCd + 1 }, (_, i) => i);
+  const sel = pts.find((p) => p.id === partner);
+  // Place each label right, left, above or below its dot, whichever overlaps nothing; else leave it to the tooltip.
+  const boxes: Array<[number, number, number, number]> = pts.map((p) => [
+    x(p.km) - 6,
+    y(p.cd) - 6,
+    x(p.km) + 6,
+    y(p.cd) + 6,
+  ]);
+  const hit = (b: [number, number, number, number]) =>
+    b[3] > H - B - 2 ||
+    b[2] > W - 2 ||
+    b[0] < L + 2 ||
+    boxes.some((o) => b[0] < o[2] && b[2] > o[0] && b[1] < o[3] && b[3] > o[1]);
+  const labels = new Map<string, { x: number; y: number; anchor: "start" | "end" | "middle" }>();
+  const order = [...pts].sort((a, b) =>
+    a.id === partner ? -1 : b.id === partner ? 1 : b.cd - a.cd,
+  );
+  for (const p of order) {
+    const cx = x(p.km);
+    const cy = y(p.cd);
+    const w = 26;
+    const tries: Array<{
+      x: number;
+      y: number;
+      anchor: "start" | "end" | "middle";
+      b: [number, number, number, number];
+    }> = [
+      { x: cx + 9, y: cy + 4, anchor: "start", b: [cx + 8, cy - 6, cx + 9 + w, cy + 6] },
+      { x: cx - 9, y: cy + 4, anchor: "end", b: [cx - 9 - w, cy - 6, cx - 8, cy + 6] },
+      { x: cx, y: cy - 10, anchor: "middle", b: [cx - w / 2, cy - 20, cx + w / 2, cy - 8] },
+      { x: cx, y: cy + 18, anchor: "middle", b: [cx - w / 2, cy + 8, cx + w / 2, cy + 20] },
+    ];
+    const ok = tries.find((t) => !hit(t.b));
+    if (ok) {
+      labels.set(p.id, { x: ok.x, y: ok.y, anchor: ok.anchor });
+      boxes.push(ok.b);
+    }
+  }
+  return (
+    <div className="noir-card rounded-[22px] px-4 py-3.5">
+      <p className="text-xs text-mist">
+        {tr(
+          "Hai khoảng cách, hai trục: km tới Hà Nội (ngang) và chỉ số văn hóa Kogut–Singh (dọc). Chấm nào cũng chọn được.",
+          "Two distances, two axes: km to Hanoi (across) and the Kogut–Singh cultural index (up). Every dot can be picked.",
+        )}
+      </p>
+      <svg
+        viewBox={`0 0 ${W} ${H}`}
+        className="mt-2 w-full"
+        role="img"
+        aria-label={tr(
+          "Biểu đồ khoảng cách địa lý và khoảng cách văn hóa của các đối tác",
+          "Chart of partners' geographic and cultural distance",
+        )}
+      >
+        {yTicks.map((t) => (
+          <g key={`y${t}`} className="text-mist">
+            <line
+              x1={L}
+              x2={W - R}
+              y1={y(t)}
+              y2={y(t)}
+              stroke="currentColor"
+              strokeOpacity={0.15}
+            />
+            <text x={L - 8} y={y(t) + 4} textAnchor="end" fontSize={11} fill="currentColor">
+              {fmt(t, 0)}
+            </text>
+          </g>
+        ))}
+        {xTicks.map((t) => (
+          <text
+            key={`x${t}`}
+            x={x(t)}
+            y={H - B + 16}
+            textAnchor="middle"
+            fontSize={11}
+            className="text-mist"
+            fill="currentColor"
+          >
+            {fmtInt(t)}
+          </text>
+        ))}
+        <text
+          x={(L + W - R) / 2}
+          y={H - 6}
+          textAnchor="middle"
+          fontSize={11}
+          className="text-mist"
+          fill="currentColor"
+        >
+          {tr("Khoảng cách địa lý (km)", "Geographic distance (km)")}
+        </text>
+        <text
+          x={12}
+          y={(T + H - B) / 2}
+          textAnchor="middle"
+          fontSize={11}
+          className="text-mist"
+          fill="currentColor"
+          transform={`rotate(-90 12 ${(T + H - B) / 2})`}
+        >
+          {tr("Khoảng cách văn hóa", "Cultural distance")}
+        </text>
+        {pts.map((p) => {
+          const on = p.id === partner;
+          return (
+            <g
+              key={p.id}
+              className={on ? "text-clay" : "text-teal-2"}
+              onClick={() => onPick(p.id)}
+              style={{ cursor: "pointer" }}
+            >
+              <circle cx={x(p.km)} cy={y(p.cd)} r={on ? 7 : 5} fill="currentColor" />
+              <title>{`${nameOf(p.id)} · ${fmtInt(p.km)} km · CD ${fmt(p.cd, 2)}`}</title>
+              {labels.has(p.id) ? (
+                <text
+                  x={labels.get(p.id)!.x}
+                  y={labels.get(p.id)!.y}
+                  textAnchor={labels.get(p.id)!.anchor}
+                  fontSize={11}
+                  fill="currentColor"
+                >
+                  {p.id}
+                </text>
+              ) : null}
+            </g>
+          );
+        })}
+      </svg>
+      {sel ? (
+        <p className="mt-2 text-sm text-mist">
+          {tr(
+            `${nameOf(sel.id)}: ${fmtInt(sel.km)} km, chỉ số văn hóa ${fmt(sel.cd, 2)}. Nhật Bản gần Việt Nam hơn Hoa Kỳ gần bốn lần về km, nhưng với bốn chiều gốc hay đủ sáu chiều lại xa hơn Hoa Kỳ về văn hóa; Xin-ga-po và Hồng Kông gần cả hai mặt. Vì hai trục không trùng nhau, mô hình cần cả hai biến, và cũng vì thế không quy được văn hóa ra km.`,
+            `${nameOf(sel.id)}: ${fmtInt(sel.km)} km, cultural index ${fmt(sel.cd, 2)}. Japan is nearly four times closer to Vietnam than the United States in km, yet on the four original or all six dimensions it is culturally farther; Singapore and Hong Kong are close on both. Because the two axes do not line up, the model needs both variables, which is also why culture cannot be converted into kilometres.`,
+          )}
+        </p>
+      ) : null}
     </div>
   );
 }
@@ -389,18 +538,10 @@ export function CultureDock({ c }: { c: CultureState }) {
         step={0.05}
         onChange={c.setLambda}
       />
-      <Slider
-        label={tr("γ: độ co theo khoảng cách địa lý", "γ: geographic distance elasticity")}
-        value={c.gamma}
-        min={0.2}
-        max={1.6}
-        step={0.05}
-        onChange={c.setGamma}
-      />
       <p className="text-xs text-muted">
         {tr(
-          "δ và λ là tham số giảng dạy để thử, không phải ước lượng cho Việt Nam. Trong Phan và Do (2019), khoảng cách văn hóa không có ý nghĩa thống kê với FDI; Guiso và cộng sự (2009) và Melitz và Toubal (2014) tìm thấy tác động rõ với thương mại. Điểm Hofstede theo Hofstede và cộng sự (2010); kiểm lại với nguồn gốc trước khi dùng trong nghiên cứu.",
-          "δ and λ are teaching parameters to experiment with, not estimates for Vietnam. In Phan and Do (2019) cultural distance is not significant for FDI; Guiso et al. (2009) and Melitz and Toubal (2014) find clear effects on trade. Hofstede scores from Hofstede et al. (2010); check them against the source before using them in research.",
+          "δ và λ là tham số giảng dạy để thử, không phải ước lượng cho Việt Nam. Trong Phan và Do (2019), khoảng cách văn hóa không có ý nghĩa thống kê với FDI; Guiso và cộng sự (2009) và Melitz và Toubal (2014) tìm thấy tác động rõ với thương mại. Điểm Hofstede lấy từ bảng dữ liệu sáu chiều trên geerthofstede.com (bản 2015, dữ liệu của Hofstede và cộng sự, 2010); nhà nghiên cứu được dùng không cần xin phép.",
+          "δ and λ are teaching parameters to experiment with, not estimates for Vietnam. In Phan and Do (2019) cultural distance is not significant for FDI; Guiso et al. (2009) and Melitz and Toubal (2014) find clear effects on trade. Hofstede scores from the six-dimension data matrix on geerthofstede.com (2015 version, the data of Hofstede et al., 2010); researchers may use them without asking permission.",
         )}
       </p>
     </div>

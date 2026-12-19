@@ -6,9 +6,10 @@
  * across the countries in the sample. Dividing by V_k puts every dimension on the same scale,
  * so the index changes when the learner adds or drops a dimension: the point of the lesson.
  *
- * Scores are the six-dimension values published with Hofstede, Hofstede and Minkov (2010)
- * for the seventeen countries of the FDI room (Vietnam and its sixteen partners in Phan & Do, 2019).
- * They are teaching values: check them against the source before using them in research.
+ * Scores: the Hofstede dimension data matrix, file 6-dimensions-for-website-2015-08-16 from
+ * geerthofstede.com (the data of Hofstede, Hofstede & Minkov, 2010), for the seventeen countries of the
+ * FDI room (Vietnam and its sixteen partners in Phan & Do, 2019). Checked against that file on 2026-12-19.
+ * Malaysia's PDI is 104 in this file; the site's 0–100 version caps it at 100.
  */
 
 export type DimId = "pdi" | "idv" | "mas" | "uai" | "lto" | "ivr";
@@ -77,7 +78,7 @@ export const CULTURE: CultureCountry[] = [
   { id: "KOR", s: [60, 18, 39, 85, 100, 29], lang: ["ko"] },
   { id: "TWN", s: [58, 17, 45, 69, 93, 49], lang: ["zh"] },
   { id: "HKG", s: [68, 25, 57, 29, 61, 17], lang: ["zh", "en"] },
-  { id: "MYS", s: [100, 26, 50, 36, 41, 57], lang: ["ms"] },
+  { id: "MYS", s: [104, 26, 50, 36, 41, 57], lang: ["ms"] },
   { id: "CHN", s: [80, 20, 66, 30, 87, 24], lang: ["zh"] },
   { id: "SGP", s: [74, 20, 48, 8, 72, 46], lang: ["en", "ms", "zh", "ta"] },
   { id: "JPN", s: [54, 46, 95, 92, 88, 42], lang: ["ja"] },
@@ -89,7 +90,7 @@ export const CULTURE: CultureCountry[] = [
   { id: "GBR", s: [35, 89, 66, 35, 51, 69], lang: ["en"] },
   { id: "USA", s: [40, 91, 62, 46, 26, 68], lang: ["en"] },
   { id: "CAN", s: [39, 80, 52, 48, 36, 68], lang: ["en", "fr"] },
-  { id: "AUS", s: [36, 90, 61, 51, 21, 71], lang: ["en"] },
+  { id: "AUS", s: [38, 90, 61, 51, 21, 71], lang: ["en"] },
 ];
 
 const IDX: Record<DimId, number> = { pdi: 0, idv: 1, mas: 2, uai: 3, lto: 4, ivr: 5 };
@@ -149,15 +150,6 @@ export function commonLanguage(a: string, b: string): 0 | 1 {
  */
 export function cultureFactor(cd: number, lang: 0 | 1, delta: number, lambda: number): number {
   return Math.exp(delta * cd + lambda * lang);
-}
-
-/**
- * How much farther away (as a multiple of geographic distance) the partner would have to be
- * for distance alone to cut the flow as much as the cultural term does: k with k^(−γ) = exp(δ·CD).
- */
-export function distanceEquivalent(cd: number, delta: number, gamma: number): number {
-  if (gamma <= 0) return 1;
-  return Math.exp((-delta * cd) / gamma);
 }
 
 /** Rank partners of `home` by cultural distance under the chosen dimensions. */
