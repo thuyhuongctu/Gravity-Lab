@@ -1,0 +1,54 @@
+# Kế hoạch nâng cấp Gravity Lab, 2027
+
+Cập nhật ngày 19/12/2026, theo góp ý của thầy Phan Anh Tú sau khi bản Google Play được duyệt.
+
+## Định hướng
+
+Gravity Lab đi từ một ứng dụng giới thiệu mô hình trọng lực thành **phòng thực hành định lượng** cho học phần thạc sĩ
+**KT793 – Chính sách ngoại thương và hội nhập kinh tế quốc tế** (Trường Kinh tế, Đại học Cần Thơ), cho cả hai hướng
+thạc sĩ: ứng dụng và nghiên cứu. Mỗi bài mới phải có ba lớp:
+
+1. **Nội hàm kiến thức**: khái niệm, trực giác, vì sao biến đó nằm ở tử số hay mẫu số.
+2. **Mô hình ước lượng định lượng làm nền**: phương trình, cách đo biến, cách ước lượng (OLS, PPML, hiệu ứng cố định).
+3. **Trích dẫn bài báo Q1**, ưu tiên tạp chí Mỹ (AER, QJE, REStat, JIE, JIBS, Journal of Management), mỗi DOI được
+   kiểm qua Crossref trước khi đưa vào.
+
+Khung chung: tử số là quy mô (GDP), mẫu số là khoảng cách, và khoảng cách có nhiều chiều: địa lý, văn hóa, ngôn ngữ,
+thể chế, kinh tế.
+
+## Lộ trình
+
+| Giai đoạn | Nội dung | Trạng thái |
+|---|---|---|
+| **1. Khoảng cách văn hóa (Hofstede)** | Bài riêng trong phòng FDI: chọn chiều Hofstede, tính chỉ số Kogut–Singh từng bước, xem thứ hạng đối tác đổi khi đổi chiều, quy khoảng cách văn hóa ra km tương đương trong phương trình trọng lực; hướng dẫn tự tính bằng Excel, Stata. | **Đã làm** (nhánh này) |
+| **2. Ngôn ngữ** | Biến chung ngôn ngữ chính thức đã có trong bài 1. Mở rộng: ngôn ngữ mẹ đẻ, ngôn ngữ được nói, phiên dịch (Melitz & Toubal, 2014); dữ liệu CEPII. | Kế tiếp |
+| **3. Khoảng cách thể chế và kinh tế** | Tương tự bài 1, với WGI và chênh lệch GDP bình quân đầu người; so sánh với Phan & Do (2019). | Kế tiếp |
+| **4. Gravity cấu trúc cho chính sách thương mại** | Hiệu ứng cố định nước xuất–năm, nhập–năm và cặp nước; ước lượng tác động FTA (EVFTA, CPTPP, RCEP); phân tích kịch bản chính sách. Bài thực hành cho KT793. | Kế tiếp |
+| **5. Liên kết vùng và kinh tế vùng** | Mô hình trọng lực giữa các tỉnh (Đồng bằng sông Cửu Long), sức hút thị trường, tiếp cận; dữ liệu vận tải, lao động di cư. | 2027 |
+| **6. GIS, quy hoạch và viễn thám** | Khoảng cách theo đường bộ, đường thủy, thời gian đi lại thay cho đường chim bay; lớp bản đồ GeoJSON; ánh sáng ban đêm làm đại diện cho quy mô kinh tế cấp tỉnh. | 2027 |
+| **7. Phân tích chi phí – lợi ích (CBA)** | Từ hệ số trọng lực sang lợi ích của một dự án hạ tầng (cầu, cao tốc, cảng): thương mại tăng thêm, NPV, IRR, độ nhạy. Đích đến là phân tích kinh tế chính sách. | 2027 |
+| **8. Gắn với luận văn thạc sĩ** | Liên kết các bài với luận văn của Đỗ Thùy Hương trên trang cá nhân; bộ dữ liệu và mã mẫu cho học viên. | Song song |
+
+## Bản giảng dạy và bản thương mại
+
+- **Bản giảng dạy (miễn phí)**: giữ mọi bài cơ bản, chạy ngoại tuyến, không tài khoản.
+- **Bản nâng cao (thương mại, cân nhắc)**: bộ dữ liệu lớn hơn, xuất báo cáo CBA, lớp GIS. Chỉ quyết định sau khi
+  thống nhất quyền sở hữu với Trường (mục dưới).
+
+## Tên miền, sở hữu và hợp tác với Đại học Cần Thơ
+
+- Hiện ứng dụng chạy ở `gravity.bizonland.com`, dùng chung tên miền với BizOn.
+- Thầy đề xuất **đăng ký Gravity Lab cho năm 2027 theo thông báo của CTU** (file Excel đăng ký). CTU sẽ sở hữu và hỗ
+  trợ thủ tục.
+- Hướng xử lý: tách Gravity Lab khỏi BizOn thành ứng dụng riêng, mua tên miền mới, chuyển gói Android
+  (`twa-manifest.json`, `public/.well-known/assetlinks.json`) sang tên miền đó.
+- **Cần quyết định trước khi làm**: tên miền, bên đứng tên trên Google Play, giấy phép (hiện là độc quyền tác giả),
+  và quyền của tác giả khi CTU sở hữu. Không đổi tên miền trong mã cho tới khi có tên miền chính thức, để không làm
+  hỏng bản đã được Google Play duyệt.
+
+## Việc cần chị Hương làm
+
+1. Gửi thầy xem bài «Văn hóa Hofstede» (phòng FDI) sau khi gộp nhánh và triển khai.
+2. Điền file Excel đăng ký 2027 của CTU khi có thông báo.
+3. Chọn tên miền mới và bên đứng tên trên Google Play.
+4. Kiểm lại điểm Hofstede với nguồn gốc (Hofstede, Hofstede & Minkov, 2010) trước khi dùng trong nghiên cứu.

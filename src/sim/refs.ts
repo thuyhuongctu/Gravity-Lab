@@ -36,6 +36,16 @@ export const REFS: Ref[] = [
     ],
   },
   {
+    id: "beugelsdijk-2018",
+    parts: [
+      {
+        text: "Beugelsdijk, S., Kostova, T., Kunst, V. E., Spadafora, E., & van Essen, M. (2018). Cultural distance and firm internationalization: A meta-analytical review and theoretical implications. ",
+      },
+      { text: "Journal of Management, 44", em: true },
+      { text: "(1), 89–130. https://doi.org/10.1177/0149206317729027" },
+    ],
+  },
+  {
     id: "cavendish-1798",
     parts: [
       { text: "Cavendish, H. (1798). Experiments to determine the density of the earth. " },
@@ -67,7 +77,10 @@ export const REFS: Ref[] = [
       {
         text: "Dyson, F. W., Eddington, A. S., & Davidson, C. (1920). A determination of the deflection of light by the Sun's gravitational field, from observations made at the total eclipse of May 29, 1919. ",
       },
-      { text: "Philosophical Transactions of the Royal Society of London. Series A, 220", em: true },
+      {
+        text: "Philosophical Transactions of the Royal Society of London. Series A, 220",
+        em: true,
+      },
       { text: ", 291–333. https://doi.org/10.1098/rsta.1920.0009" },
     ],
   },
@@ -90,6 +103,24 @@ export const REFS: Ref[] = [
     ],
   },
   {
+    id: "guiso-2009",
+    parts: [
+      {
+        text: "Guiso, L., Sapienza, P., & Zingales, L. (2009). Cultural biases in economic exchange? ",
+      },
+      { text: "The Quarterly Journal of Economics, 124", em: true },
+      { text: "(3), 1095–1131. https://doi.org/10.1162/qjec.2009.124.3.1095" },
+    ],
+  },
+  {
+    id: "hofstede-2010",
+    parts: [
+      { text: "Hofstede, G., Hofstede, G. J., & Minkov, M. (2010). " },
+      { text: "Cultures and organizations: Software of the mind", em: true },
+      { text: " (3rd ed.). McGraw-Hill." },
+    ],
+  },
+  {
     id: "kepler-1997",
     parts: [
       { text: "Kepler, J. (1997). " },
@@ -100,6 +131,16 @@ export const REFS: Ref[] = [
     ],
   },
   {
+    id: "kogut-1988",
+    parts: [
+      {
+        text: "Kogut, B., & Singh, H. (1988). The effect of national culture on the choice of entry mode. ",
+      },
+      { text: "Journal of International Business Studies, 19", em: true },
+      { text: "(3), 411–432. https://doi.org/10.1057/palgrave.jibs.8490394" },
+    ],
+  },
+  {
     id: "majumdar-2023",
     parts: [
       {
@@ -107,6 +148,24 @@ export const REFS: Ref[] = [
       },
       { text: "Arthaniti: Journal of Economic Theory and Practice", em: true },
       { text: ". Advance online publication. https://doi.org/10.1177/09767479231178953" },
+    ],
+  },
+  {
+    id: "melitz-2008",
+    parts: [
+      { text: "Melitz, J. (2008). Language and foreign trade. " },
+      { text: "European Economic Review, 52", em: true },
+      { text: "(4), 667–699. https://doi.org/10.1016/j.euroecorev.2007.05.002" },
+    ],
+  },
+  {
+    id: "melitz-2014",
+    parts: [
+      {
+        text: "Melitz, J., & Toubal, F. (2014). Native language, spoken language, translation and trade. ",
+      },
+      { text: "Journal of International Economics, 93", em: true },
+      { text: "(2), 351–363. https://doi.org/10.1016/j.jinteco.2014.04.004" },
     ],
   },
   {
@@ -163,6 +222,16 @@ export const REFS: Ref[] = [
       },
       { text: "The Astrophysical Journal, 159", em: true },
       { text: ", 379–403. https://doi.org/10.1086/150317" },
+    ],
+  },
+  {
+    id: "shenkar-2001",
+    parts: [
+      {
+        text: "Shenkar, O. (2001). Cultural distance revisited: Towards a more rigorous conceptualization and measurement of cultural differences. ",
+      },
+      { text: "Journal of International Business Studies, 32", em: true },
+      { text: "(3), 519–535. https://doi.org/10.1057/palgrave.jibs.8490982" },
     ],
   },
   {
@@ -224,14 +293,16 @@ export const REFS: Ref[] = [
     id: "yotov-2016",
     parts: [
       { text: "Yotov, Y. V., Piermartini, R., Monteiro, J.-A., & Larch, M. (2016). " },
-      { text: "An advanced guide to trade policy analysis: The structural gravity model", em: true },
+      {
+        text: "An advanced guide to trade policy analysis: The structural gravity model",
+        em: true,
+      },
       {
         text: ". World Trade Organization; United Nations Conference on Trade and Development. https://www.wto.org/english/res_e/booksp_e/advancedwtounctad2016_e.pdf",
       },
     ],
   },
 ];
-
 
 /** One reference as plain text, for exports that cannot carry italics. */
 export function refText(id: string): string {
