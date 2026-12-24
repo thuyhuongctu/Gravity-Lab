@@ -26,6 +26,16 @@ export const REFS: Ref[] = [
     ],
   },
   {
+    id: "arrow-2013",
+    parts: [
+      {
+        text: "Arrow, K., Cropper, M., Gollier, C., Groom, B., Heal, G., Newell, R., Nordhaus, W., Pindyck, R., Pizer, W., Portney, P., Sterner, T., Tol, R. S. J., & Weitzman, M. (2013). Determining benefits and costs for future generations. ",
+      },
+      { text: "Science, 341", em: true },
+      { text: "(6144), 349–350. https://doi.org/10.1126/science.1235665" },
+    ],
+  },
+  {
     id: "ashby-2003",
     parts: [
       { text: "Ashby, N. (2003). Relativity in the Global Positioning System. " },
@@ -66,6 +76,14 @@ export const REFS: Ref[] = [
     ],
   },
   {
+    id: "boardman-2018",
+    parts: [
+      { text: "Boardman, A. E., Greenberg, D. H., Vining, A. R., & Weimer, D. L. (2018). " },
+      { text: "Cost-benefit analysis: Concepts and practice", em: true },
+      { text: " (5th ed.). Cambridge University Press. https://doi.org/10.1017/9781108235594" },
+    ],
+  },
+  {
     id: "cavendish-1798",
     parts: [
       { text: "Cavendish, H. (1798). Experiments to determine the density of the earth. " },
@@ -99,6 +117,16 @@ export const REFS: Ref[] = [
       },
       { text: "The Review of Economics and Statistics, 90", em: true },
       { text: "(1), 37–48. https://doi.org/10.1162/rest.90.1.37" },
+    ],
+  },
+  {
+    id: "donaldson-2018",
+    parts: [
+      {
+        text: "Donaldson, D. (2018). Railroads of the Raj: Estimating the impact of transportation infrastructure. ",
+      },
+      { text: "American Economic Review, 108", em: true },
+      { text: "(4–5), 899–934. https://doi.org/10.1257/aer.20101199" },
     ],
   },
   {
