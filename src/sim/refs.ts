@@ -26,6 +26,16 @@ export const REFS: Ref[] = [
     ],
   },
   {
+    id: "arkolakis-2012",
+    parts: [
+      {
+        text: "Arkolakis, C., Costinot, A., & Rodríguez-Clare, A. (2012). New trade models, same old gains? ",
+      },
+      { text: "American Economic Review, 102", em: true },
+      { text: "(1), 94–130. https://doi.org/10.1257/aer.102.1.94" },
+    ],
+  },
+  {
     id: "arrow-2013",
     parts: [
       {
@@ -107,6 +117,14 @@ export const REFS: Ref[] = [
       {
         text: "Cục Thống kê. (2026). Báo cáo tình hình kinh tế – xã hội quý IV và năm 2025 [Socio-economic situation report, Q4 and 2025]. Bộ Tài chính. https://www.nso.gov.vn",
       },
+    ],
+  },
+  {
+    id: "dekle-2007",
+    parts: [
+      { text: "Dekle, R., Eaton, J., & Kortum, S. (2007). Unbalanced trade. " },
+      { text: "American Economic Review, 97", em: true },
+      { text: "(2), 351–355. https://doi.org/10.1257/aer.97.2.351" },
     ],
   },
   {
