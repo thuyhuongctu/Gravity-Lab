@@ -101,8 +101,8 @@ export function About() {
           </p>
           <p className="mt-2 text-[15px] leading-relaxed">
             {tr(
-              "Lumina, trợ giảng (teaching assistant) của bạn, được tạo hình từ tượng đất sét của Thùy Hương.",
-              "Lumina, your teaching assistant, is modelled on Thuy Huong’s clay figurine.",
+              "Lumina, trợ giảng (teaching assistant) của bạn, được tạo hình từ tượng đất sét của T'Hương.",
+              "Lumina, your teaching assistant, is modelled on T'Huong’s clay figurine.",
             )}
           </p>
         </div>
