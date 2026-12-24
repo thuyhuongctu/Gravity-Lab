@@ -378,7 +378,7 @@ function Advisor({
 /** The whole class, suited up for the orbit room. */
 const CREW: Array<{ id: string; name: string; src: string }> = [
   ...HOLDERS.filter((h) => h.id !== "lumina").map((h) => ({ id: h.id, name: h.name, src: h.astro })),
-  { id: "huong", name: "Thùy Hương", src: `${import.meta.env.BASE_URL}cast/v2/huong-face.webp` },
+  { id: "huong", name: "T'Hương", src: `${import.meta.env.BASE_URL}cast/v2/huong-face.webp` },
 ];
 
 export function Crew() {
