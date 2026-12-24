@@ -74,7 +74,7 @@ export function ProSection({ onRoom }: { onRoom: (room: "lab", panel: "data") =>
     ["Bộ dữ liệu FDI đã làm sạch + codebook + Stata .do", "Cleaned FDI panel + codebook + Stata .do", true],
     ["PPML trên dữ liệu của bạn", "PPML on your own data", true],
     ["Bản nháp kết quả Word và LaTeX", "Results draft in Word and LaTeX", true],
-    ["Bài nâng cấp: Hofstede, nhiều chiều khoảng cách, FTA, chi phí–lợi ích, liên kết vùng (đang hoàn thiện)", "Upgraded lessons: Hofstede, many distances, FTAs, cost–benefit, regional linkage (in progress)", true],
+    ["Bài nâng cấp: Hofstede, nhiều chiều khoảng cách, FTA, chi phí–lợi ích, liên kết vùng, trò chơi FTA (đang hoàn thiện)", "Upgraded lessons: Hofstede, many distances, FTAs, cost–benefit, regional linkage, FTA game (in progress)", true],
   ];
   const sample = `${import.meta.env.BASE_URL}samples/gravity-lab-sample-draft.docx`;
 

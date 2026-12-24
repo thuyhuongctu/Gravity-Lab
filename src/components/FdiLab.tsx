@@ -50,6 +50,7 @@ import { MultiDistDock, MultiDistStage, useMultiDistState } from "@/components/M
 import { CbaDock, CbaStage, useCbaState } from "@/components/CbaLab";
 import { FtaGeDock, FtaGeStage, useFtaGeState } from "@/components/FtaGeLab";
 import { RegionDock, RegionStage, useRegionState } from "@/components/RegionLab";
+import { FtaGameDock, FtaGameStage, useFtaGameState } from "@/components/FtaGameLab";
 import { ProDockNote, ProGate, ProStatus, useProAccess } from "@/components/ProGate";
 import { isProPanel } from "@/lib/pro-gate";
 
@@ -65,7 +66,8 @@ export type LabPanel =
   | "fta"
   | "ftage"
   | "cba"
-  | "region";
+  | "region"
+  | "ftagame";
 
 function num(n: number, digits = 2): string {
   return fmt(n, digits);
@@ -196,6 +198,7 @@ export function useLabState() {
   const cba = useCbaState();
   const ftaGe = useFtaGeState();
   const region = useRegionState();
+  const ftaGame = useFtaGameState();
   const pro = useProAccess();
   const [model, setModel] = useState(7);
   const [a, setA] = useState("JPN");
@@ -315,6 +318,7 @@ export function useLabState() {
     cba,
     ftaGe,
     region,
+    ftaGame,
     pro,
     caseId,
     caseStep,
@@ -374,6 +378,7 @@ const PRO_TITLE: Partial<Record<LabPanel, () => string>> = {
   ftage: () => tr("FTA: trễ và phúc lợi", "FTAs: lags and welfare"),
   cba: () => tr("Chi phí–lợi ích", "Cost–benefit"),
   region: () => tr("Liên kết vùng", "Regional linkage"),
+  ftagame: () => tr("Trò chơi: Bàn đàm phán FTA", "Game: the FTA negotiating table"),
 };
 
 export function FdiStage({ lab, lead }: { lab: LabState; lead?: ReactNode }) {
@@ -414,6 +419,7 @@ export function FdiStage({ lab, lead }: { lab: LabState; lead?: ReactNode }) {
       {lab.panel === "ftage" && !locked ? <FtaGeStage g={lab.ftaGe} /> : null}
       {lab.panel === "cba" && !locked ? <CbaStage c={lab.cba} /> : null}
       {lab.panel === "region" && !locked ? <RegionStage g={lab.region} /> : null}
+      {lab.panel === "ftagame" && !locked ? <FtaGameStage s={lab.ftaGame} /> : null}
       {lab.panel === "case" ? (
         <CaseFile
           key={lab.caseId}
@@ -1159,6 +1165,10 @@ export function FdiDock({ lab }: { lab: LabState }) {
           {tr("Liên kết vùng", "Regional linkage")}
           <ProMark open={lab.pro.open} />
         </Chip>
+        <Chip flat active={lab.panel === "ftagame"} onClick={() => lab.setPanel("ftagame")}>
+          {tr("Trò chơi FTA", "FTA game")}
+          <ProMark open={lab.pro.open} />
+        </Chip>
         <Chip flat active={lab.panel === "data"} onClick={() => lab.setPanel("data")}>
           {tr("Dữ liệu của bạn", "Your data")}
         </Chip>
@@ -1178,6 +1188,7 @@ export function FdiDock({ lab }: { lab: LabState }) {
       {lab.panel === "ftage" && !locked ? <FtaGeDock g={lab.ftaGe} save={saveFile} /> : null}
       {lab.panel === "cba" && !locked ? <CbaDock c={lab.cba} save={saveFile} /> : null}
       {lab.panel === "region" && !locked ? <RegionDock g={lab.region} save={saveFile} /> : null}
+      {lab.panel === "ftagame" && !locked ? <FtaGameDock s={lab.ftaGame} /> : null}
       {lab.panel === "ppml" ? (
         <p className="text-sm text-muted">
           {tr(
@@ -1197,18 +1208,20 @@ export function FdiDock({ lab }: { lab: LabState }) {
                 ? "Linder (1961); Kogut & Singh (1988); Kaufmann, Kraay & Mastruzzi (2011); Melitz & Toubal (2014); Beugelsdijk et al. (2018); Phan & Do (2019)."
                 : lab.panel === "ftage"
                   ? "Anderson & van Wincoop (2003); Dekle, Eaton & Kortum (2007); Arkolakis, Costinot & Rodríguez-Clare (2012); Yotov et al. (2016); Correia et al. (2020)."
-                  : lab.panel === "region"
-                    ? "Harris (1954); Anderson & van Wincoop (2003); Santos Silva & Tenreyro (2006); Dekle, Eaton & Kortum (2007); Donaldson & Hornbeck (2016); Donaldson (2018)."
-                    : lab.panel === "cba"
-                      ? "Flyvbjerg et al. (2002, 2005); Disdier & Head (2008); Arrow et al. (2013); Boardman et al. (2018); Donaldson (2018)."
-                      : lab.panel === "fta"
-                        ? "Anderson & van Wincoop (2003); Santos Silva & Tenreyro (2006); Baier & Bergstrand (2007); Head & Mayer (2014); Yotov et al. (2016); Anderson & Yotov (2016); Correia et al. (2020)."
-                        : lab.panel === "data"
-                          ? tr(
-                              "Santos Silva và Tenreyro (2006). File chỉ được đọc trên máy này.",
-                              "Santos Silva and Tenreyro (2006). Files are read only on this device.",
-                            )
-                          : `${CITE_2019} ${tr("Bảng 6 · 16 đối tác, 2006–2015.", "Table 6 · 16 partners, 2006–2015.")}`}
+                  : lab.panel === "ftagame"
+                    ? "Anderson & van Wincoop (2003); Baier & Bergstrand (2007); Dekle, Eaton & Kortum (2007); Arkolakis, Costinot & Rodríguez-Clare (2012); Yotov et al. (2016)."
+                    : lab.panel === "region"
+                      ? "Harris (1954); Anderson & van Wincoop (2003); Santos Silva & Tenreyro (2006); Dekle, Eaton & Kortum (2007); Donaldson & Hornbeck (2016); Donaldson (2018)."
+                      : lab.panel === "cba"
+                        ? "Flyvbjerg et al. (2002, 2005); Disdier & Head (2008); Arrow et al. (2013); Boardman et al. (2018); Donaldson (2018)."
+                        : lab.panel === "fta"
+                          ? "Anderson & van Wincoop (2003); Santos Silva & Tenreyro (2006); Baier & Bergstrand (2007); Head & Mayer (2014); Yotov et al. (2016); Anderson & Yotov (2016); Correia et al. (2020)."
+                          : lab.panel === "data"
+                            ? tr(
+                                "Santos Silva và Tenreyro (2006). File chỉ được đọc trên máy này.",
+                                "Santos Silva and Tenreyro (2006). Files are read only on this device.",
+                              )
+                            : `${CITE_2019} ${tr("Bảng 6 · 16 đối tác, 2006–2015.", "Table 6 · 16 partners, 2006–2015.")}`}
       </p>
     </div>
   );

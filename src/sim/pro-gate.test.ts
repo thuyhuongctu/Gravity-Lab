@@ -10,7 +10,7 @@ import {
 } from "../lib/pro-gate.ts";
 
 test("the upgraded lessons are gated, the original ones are not", () => {
-  for (const p of ["culture", "multi", "fta", "ftage", "cba", "region"])
+  for (const p of ["culture", "multi", "fta", "ftage", "cba", "region", "ftagame"])
     assert.ok(isProPanel(p), p);
   for (const p of ["coef", "sim", "ppml", "data", "sector", "case"]) assert.ok(!isProPanel(p), p);
 });
