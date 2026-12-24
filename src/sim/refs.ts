@@ -16,11 +16,31 @@ export const REFS: Ref[] = [
     ],
   },
   {
+    id: "anderson-2016",
+    parts: [
+      {
+        text: "Anderson, J. E., & Yotov, Y. V. (2016). Terms of trade and global efficiency effects of free trade agreements, 1990–2002. ",
+      },
+      { text: "Journal of International Economics, 99", em: true },
+      { text: ", 279–298. https://doi.org/10.1016/j.jinteco.2015.10.006" },
+    ],
+  },
+  {
     id: "ashby-2003",
     parts: [
       { text: "Ashby, N. (2003). Relativity in the Global Positioning System. " },
       { text: "Living Reviews in Relativity, 6", em: true },
       { text: ", Article 1. https://doi.org/10.12942/lrr-2003-1" },
+    ],
+  },
+  {
+    id: "baier-2007",
+    parts: [
+      {
+        text: "Baier, S. L., & Bergstrand, J. H. (2007). Do free trade agreements actually increase members’ international trade? ",
+      },
+      { text: "Journal of International Economics, 71", em: true },
+      { text: "(1), 72–95. https://doi.org/10.1016/j.jinteco.2006.02.005" },
     ],
   },
   {
@@ -51,6 +71,16 @@ export const REFS: Ref[] = [
       { text: "Cavendish, H. (1798). Experiments to determine the density of the earth. " },
       { text: "Philosophical Transactions of the Royal Society of London, 88", em: true },
       { text: ", 469–526. https://doi.org/10.1098/rstl.1798.0022" },
+    ],
+  },
+  {
+    id: "correia-2020",
+    parts: [
+      {
+        text: "Correia, S., Guimarães, P., & Zylkin, T. (2020). Fast Poisson estimation with high-dimensional fixed effects. ",
+      },
+      { text: "The Stata Journal, 20", em: true },
+      { text: "(1), 95–115. https://doi.org/10.1177/1536867X20909691" },
     ],
   },
   {
@@ -110,6 +140,18 @@ export const REFS: Ref[] = [
       },
       { text: "The Quarterly Journal of Economics, 124", em: true },
       { text: "(3), 1095–1131. https://doi.org/10.1162/qjec.2009.124.3.1095" },
+    ],
+  },
+  {
+    id: "head-2014",
+    parts: [
+      {
+        text: "Head, K., & Mayer, T. (2014). Gravity equations: Workhorse, toolkit, and cookbook. In G. Gopinath, E. Helpman, & K. Rogoff (Eds.), ",
+      },
+      { text: "Handbook of international economics", em: true },
+      {
+        text: " (Vol. 4, pp. 131–195). Elsevier. https://doi.org/10.1016/B978-0-444-54314-1.00003-3",
+      },
     ],
   },
   {
