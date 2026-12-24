@@ -7,7 +7,7 @@ Năm thành viên của lớp mặc trang phục công sở, lấy từ bộ t�
 | Thành viên | Vai | Tệp gốc |
 |---|---|---|
 | Minh Long | CEO | ceo-smile.webp |
-| Lan Chi | CMO (nữ) | team/cmo-cut-v3.webp (tệp lan-chi-nu*.webp) |
+| Lan Chi | CMO (nữ) | team/cmo.webp (tệp lan-chi-nu*.webp; tô lại thân và lòng loa bị mất khi tách nền) |
 | Bảo Ngọc | COO | coo-smile.webp |
 | Thu Hà | CFO | cfo-smile.webp |
 | Gia Hân | Thư ký hội đồng | sec-smile.webp |
