@@ -188,7 +188,7 @@ export function simulate(s: FtaSettings): Obs[] {
 
 // ---- Sparse regression: each row is a few indicator columns plus a few continuous ones. ----
 
-type SRow = { idx: number[]; val: number[] };
+export type SRow = { idx: number[]; val: number[] };
 
 function cholesky(M: number[][]): number[][] {
   const n = M.length;
@@ -276,7 +276,13 @@ function clusterSE(
 
 export type Est = { b: number[]; se: number[] };
 
-function olsSparse(rows: SRow[], k: number, y: number[], cluster: number[], cols: number[]): Est {
+export function olsSparse(
+  rows: SRow[],
+  k: number,
+  y: number[],
+  cluster: number[],
+  cols: number[],
+): Est {
   const w = y.map(() => 1);
   const { M, v } = normalEq(rows, k, w, y);
   const L = cholesky(M);
@@ -285,7 +291,13 @@ function olsSparse(rows: SRow[], k: number, y: number[], cluster: number[], cols
   return { b: cols.map((c) => b[c]!), se: clusterSE(rows, L, k, e, cluster, cols) };
 }
 
-function ppmlSparse(rows: SRow[], k: number, y: number[], cluster: number[], cols: number[]): Est {
+export function ppmlSparse(
+  rows: SRow[],
+  k: number,
+  y: number[],
+  cluster: number[],
+  cols: number[],
+): Est {
   const ybar = y.reduce((a, b) => a + b, 0) / y.length;
   let mu = y.map((v) => (v + ybar) / 2);
   let eta = mu.map(Math.log);
