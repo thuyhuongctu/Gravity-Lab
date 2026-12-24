@@ -1,6 +1,6 @@
 /**
  * Gate for the upgraded lessons (Hofstede, many distances, FTA evaluation, FTA lags and welfare,
- * cost–benefit, regional linkage). For now only the two authors may open them: the email must be on
+ * cost–benefit, regional linkage, FTA game). For now only the two authors may open them: the email must be on
  * ALLOWED_EMAILS, and the code is the password of that email's BizOn account, checked by BizOn's
  * Supabase Auth (grant_type=password). Only the email and the day of sign-in are kept on the device;
  * the password and the session token are not stored.
@@ -9,7 +9,7 @@
  * src/sim/pro-gate.test.ts.
  */
 
-export const PRO_PANELS = ["culture", "multi", "fta", "ftage", "cba", "region"] as const;
+export const PRO_PANELS = ["culture", "multi", "fta", "ftage", "cba", "region", "ftagame"] as const;
 export type ProPanel = (typeof PRO_PANELS)[number];
 
 /** Emails allowed to open the upgraded lessons (the authors, as listed on bizonland.com). */

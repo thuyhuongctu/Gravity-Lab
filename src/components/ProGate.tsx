@@ -88,8 +88,8 @@ export function ProGate({ pro, title }: { pro: ProState; title: string }) {
         <h3 className="mt-1 font-serif text-xl text-paper">{title}</h3>
         <p className="mt-2 text-sm text-mist">
           {tr(
-            "Các bài nâng cấp (Hofstede, nhiều chiều khoảng cách, đánh giá FTA, chi phí–lợi ích, liên kết vùng) đang hoàn thiện và hiện chỉ mở cho tác giả. Các phần khác của Gravity Lab vẫn miễn phí.",
-            "The upgraded lessons (Hofstede, many distances, FTA evaluation, cost–benefit, regional linkage) are being finished and are open to the authors only for now. The rest of Gravity Lab stays free.",
+            "Các bài nâng cấp (Hofstede, nhiều chiều khoảng cách, đánh giá FTA, chi phí–lợi ích, liên kết vùng, trò chơi FTA) đang hoàn thiện và hiện chỉ mở cho tác giả. Các phần khác của Gravity Lab vẫn miễn phí.",
+            "The upgraded lessons (Hofstede, many distances, FTA evaluation, cost–benefit, regional linkage, the FTA game) are being finished and are open to the authors only for now. The rest of Gravity Lab stays free.",
           )}
         </p>
       </div>
