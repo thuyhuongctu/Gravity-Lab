@@ -14,11 +14,17 @@ import {
 } from "@/sim/cba";
 import { fmt, fmtInt, tr } from "@/lib/prefs";
 import { usePrefs } from "@/lib/use-prefs";
+import { CbaRiskDock, CbaRiskStage } from "@/components/CbaRiskLab";
+import { DEFAULT_DIST, DEFAULT_RISK, type DistSettings, type RiskSettings } from "@/sim/cba-risk";
 
 export function useCbaState() {
   const [s, setS] = useState<CbaSettings>(DEFAULT_CBA);
   const set = (p: Partial<CbaSettings>) => setS((cur) => ({ ...cur, ...p }));
-  return { s, set };
+  const [risk, setRiskS] = useState<RiskSettings>(DEFAULT_RISK);
+  const setRisk = (p: Partial<RiskSettings>) => setRiskS((cur) => ({ ...cur, ...p }));
+  const [dist, setDistS] = useState<DistSettings>(DEFAULT_DIST);
+  const setDist = (p: Partial<DistSettings>) => setDistS((cur) => ({ ...cur, ...p }));
+  return { s, set, risk, setRisk, dist, setDist };
 }
 
 export type CbaState = ReturnType<typeof useCbaState>;
@@ -194,6 +200,8 @@ export function CbaStage({ c }: { c: CbaState }) {
           </p>
         </div>
       </div>
+
+      <CbaRiskStage s={s} risk={c.risk} setRisk={c.setRisk} dist={c.dist} setDist={c.setDist} />
 
       <details className="noir-card rounded-[22px] px-4 py-3.5 text-sm text-mist">
         <summary className="cursor-pointer text-paper">
@@ -558,6 +566,7 @@ export function CbaDock({
           `Hypothetical project. ${BUILD_YEARS} years of construction (30/40/30% of capital; spread evenly if delayed), ${s.life} years of operation, maintenance ${pct(s.om, 1)} of capital a year, no residual value. γ around 0.9 follows the meta-analysis of Disdier and Head (2008). The discount rate is a policy choice: try several.`,
         )}
       </p>
+      <CbaRiskDock s={s} risk={c.risk} setRisk={c.setRisk} dist={c.dist} setDist={c.setDist} />
     </div>
   );
 }

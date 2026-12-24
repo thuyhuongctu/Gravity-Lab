@@ -1154,7 +1154,7 @@ export function FdiDock({ lab }: { lab: LabState }) {
                 : lab.panel === "ftage"
                   ? "Anderson & van Wincoop (2003); Dekle, Eaton & Kortum (2007); Arkolakis, Costinot & Rodríguez-Clare (2012); Yotov et al. (2016); Correia et al. (2020)."
                   : lab.panel === "cba"
-                    ? "Disdier & Head (2008); Arrow et al. (2013); Boardman et al. (2018); Donaldson (2018)."
+                    ? "Flyvbjerg et al. (2002, 2005); Disdier & Head (2008); Arrow et al. (2013); Boardman et al. (2018); Donaldson (2018)."
                     : lab.panel === "fta"
                       ? "Anderson & van Wincoop (2003); Santos Silva & Tenreyro (2006); Baier & Bergstrand (2007); Head & Mayer (2014); Yotov et al. (2016); Anderson & Yotov (2016); Correia et al. (2020)."
                       : lab.panel === "data"
