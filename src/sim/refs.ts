@@ -163,6 +163,16 @@ export const REFS: Ref[] = [
     ],
   },
   {
+    id: "kaufmann-2011",
+    parts: [
+      {
+        text: "Kaufmann, D., Kraay, A., & Mastruzzi, M. (2011). The Worldwide Governance Indicators: Methodology and analytical issues. ",
+      },
+      { text: "Hague Journal on the Rule of Law, 3", em: true },
+      { text: "(2), 220–246. https://doi.org/10.1017/S1876404511200046" },
+    ],
+  },
+  {
     id: "kepler-1997",
     parts: [
       { text: "Kepler, J. (1997). " },
@@ -180,6 +190,14 @@ export const REFS: Ref[] = [
       },
       { text: "Journal of International Business Studies, 19", em: true },
       { text: "(3), 411–432. https://doi.org/10.1057/palgrave.jibs.8490394" },
+    ],
+  },
+  {
+    id: "linder-1961",
+    parts: [
+      { text: "Linder, S. B. (1961). " },
+      { text: "An essay on trade and transformation", em: true },
+      { text: ". Almqvist & Wiksell." },
     ],
   },
   {

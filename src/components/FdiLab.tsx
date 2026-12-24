@@ -46,8 +46,10 @@ import { explainEstimate } from "@/sim/explain";
 import { PLAY_APP } from "@/lib/play-app";
 import { CultureDock, CultureStage, useCultureState } from "@/components/CultureLab";
 import { FtaDock, FtaStage, useFtaState } from "@/components/FtaLab";
+import { MultiDistDock, MultiDistStage, useMultiDistState } from "@/components/MultiDistLab";
 
-export type LabPanel = "coef" | "sim" | "ppml" | "data" | "sector" | "case" | "culture" | "fta";
+export type LabPanel =
+  "coef" | "sim" | "ppml" | "data" | "sector" | "case" | "culture" | "multi" | "fta";
 
 function num(n: number, digits = 2): string {
   return fmt(n, digits);
@@ -163,6 +165,7 @@ export function useLabState() {
   const [fdiMode, setFdiMode] = useState<FdiMode>("disb");
   const culture = useCultureState();
   const ftaLab = useFtaState();
+  const multi = useMultiDistState();
   const [model, setModel] = useState(7);
   const [a, setA] = useState("JPN");
   const [b, setB] = useState("DEU");
@@ -277,6 +280,7 @@ export function useLabState() {
     setPanel,
     culture,
     ftaLab,
+    multi,
     caseId,
     caseStep,
     setCase,
@@ -359,6 +363,7 @@ export function FdiStage({ lab, lead }: { lab: LabState; lead?: ReactNode }) {
       {lab.panel === "data" ? <DataStage lab={lab} /> : null}
       {lab.panel === "sector" ? <SectorStage lab={lab} /> : null}
       {lab.panel === "culture" ? <CultureStage c={lab.culture} /> : null}
+      {lab.panel === "multi" ? <MultiDistStage m={lab.multi} /> : null}
       {lab.panel === "fta" ? <FtaStage f={lab.ftaLab} /> : null}
       {lab.panel === "case" ? (
         <CaseFile
@@ -1083,6 +1088,9 @@ export function FdiDock({ lab }: { lab: LabState }) {
         <Chip flat active={lab.panel === "culture"} onClick={() => lab.setPanel("culture")}>
           {tr("Văn hóa Hofstede", "Hofstede culture")}
         </Chip>
+        <Chip flat active={lab.panel === "multi"} onClick={() => lab.setPanel("multi")}>
+          {tr("Nhiều chiều khoảng cách", "Many distances")}
+        </Chip>
         <Chip flat active={lab.panel === "fta"} onClick={() => lab.setPanel("fta")}>
           {tr("Đánh giá FTA", "Evaluating FTAs")}
         </Chip>
@@ -1098,6 +1106,7 @@ export function FdiDock({ lab }: { lab: LabState }) {
       {lab.panel === "data" ? <DataDock lab={lab} /> : null}
       {lab.panel === "sector" ? <SectorBars mode={lab.fdiMode} setMode={lab.setFdiMode} /> : null}
       {lab.panel === "culture" ? <CultureDock c={lab.culture} /> : null}
+      {lab.panel === "multi" ? <MultiDistDock m={lab.multi} /> : null}
       {lab.panel === "fta" ? <FtaDock f={lab.ftaLab} save={saveFile} /> : null}
       {lab.panel === "ppml" ? (
         <p className="text-sm text-muted">
@@ -1114,14 +1123,16 @@ export function FdiDock({ lab }: { lab: LabState }) {
             ? `${CITE_2008} ${CITE_2019}`
             : lab.panel === "culture"
               ? "Kogut & Singh (1988); Hofstede, Hofstede & Minkov (2010); Shenkar (2001); Beugelsdijk et al. (2018); Guiso et al. (2009); Melitz (2008); Melitz & Toubal (2014)."
-              : lab.panel === "fta"
-                ? "Anderson & van Wincoop (2003); Santos Silva & Tenreyro (2006); Baier & Bergstrand (2007); Head & Mayer (2014); Yotov et al. (2016); Anderson & Yotov (2016); Correia et al. (2020)."
-                : lab.panel === "data"
-                  ? tr(
-                      "Santos Silva và Tenreyro (2006). File chỉ được đọc trên máy này.",
-                      "Santos Silva and Tenreyro (2006). Files are read only on this device.",
-                    )
-                  : `${CITE_2019} ${tr("Bảng 6 · 16 đối tác, 2006–2015.", "Table 6 · 16 partners, 2006–2015.")}`}
+              : lab.panel === "multi"
+                ? "Linder (1961); Kogut & Singh (1988); Kaufmann, Kraay & Mastruzzi (2011); Melitz & Toubal (2014); Beugelsdijk et al. (2018); Phan & Do (2019)."
+                : lab.panel === "fta"
+                  ? "Anderson & van Wincoop (2003); Santos Silva & Tenreyro (2006); Baier & Bergstrand (2007); Head & Mayer (2014); Yotov et al. (2016); Anderson & Yotov (2016); Correia et al. (2020)."
+                  : lab.panel === "data"
+                    ? tr(
+                        "Santos Silva và Tenreyro (2006). File chỉ được đọc trên máy này.",
+                        "Santos Silva and Tenreyro (2006). Files are read only on this device.",
+                      )
+                    : `${CITE_2019} ${tr("Bảng 6 · 16 đối tác, 2006–2015.", "Table 6 · 16 partners, 2006–2015.")}`}
       </p>
     </div>
   );
