@@ -171,6 +171,26 @@ export const REFS: Ref[] = [
     ],
   },
   {
+    id: "flyvbjerg-2002",
+    parts: [
+      {
+        text: "Flyvbjerg, B., Holm, M. S., & Buhl, S. (2002). Underestimating costs in public works projects: Error or lie? ",
+      },
+      { text: "Journal of the American Planning Association, 68", em: true },
+      { text: "(3), 279–295. https://doi.org/10.1080/01944360208976273" },
+    ],
+  },
+  {
+    id: "flyvbjerg-2005",
+    parts: [
+      {
+        text: "Flyvbjerg, B., Skamris Holm, M. K., & Buhl, S. L. (2005). How (in)accurate are demand forecasts in public works projects? The case of transportation. ",
+      },
+      { text: "Journal of the American Planning Association, 71", em: true },
+      { text: "(2), 131–146. https://doi.org/10.1080/01944360508976688" },
+    ],
+  },
+  {
     id: "galilei-1914",
     parts: [
       { text: "Galilei, G. (1914). " },
