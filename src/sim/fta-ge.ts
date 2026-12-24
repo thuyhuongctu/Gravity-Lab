@@ -167,8 +167,8 @@ function intlExportChange(X: number[][], xhat: number[][]): number[] {
 export function conditionalGE(X: number[][], ahat: number[][]): number[][] {
   const Y = X.map((r) => r.reduce((a, b) => a + b, 0));
   const E = X[0]!.map((_, j) => X.reduce((a, r) => a + r[j]!, 0));
-  let Pi = new Array<number>(N).fill(1);
-  let P = new Array<number>(N).fill(1);
+  let Pi = new Array<number>(X.length).fill(1);
+  let P = new Array<number>(X.length).fill(1);
   for (let it = 0; it < 5000; it++) {
     const nPi = Pi.map((_, i) =>
       X[i]!.reduce((s, x, j) => s + ((x / Y[i]!) * ahat[i]![j]!) / P[j]!, 0),
@@ -203,7 +203,7 @@ export function fullGE(
   const E = X[0]!.map((_, j) => X.reduce((a, r) => a + r[j]!, 0));
   const W = Y.reduce((a, b) => a + b, 0);
   const pi = X.map((r) => r.map((x, j) => x / E[j]!));
-  let p = new Array<number>(N).fill(1);
+  let p = new Array<number>(X.length).fill(1);
   const share = (pp: number[]) => {
     const denom = E.map((_, j) =>
       pi.reduce((s, r, k) => s + r[j]! * Math.pow(pp[k]!, -theta) * ahat[k]![j]!, 0),

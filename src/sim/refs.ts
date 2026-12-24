@@ -138,6 +138,16 @@ export const REFS: Ref[] = [
     ],
   },
   {
+    id: "donaldson-2016",
+    parts: [
+      {
+        text: "Donaldson, D., & Hornbeck, R. (2016). Railroads and American economic growth: A “market access” approach. ",
+      },
+      { text: "The Quarterly Journal of Economics, 131", em: true },
+      { text: "(2), 799–858. https://doi.org/10.1093/qje/qjw002" },
+    ],
+  },
+  {
     id: "donaldson-2018",
     parts: [
       {
@@ -206,6 +216,16 @@ export const REFS: Ref[] = [
       },
       { text: "The Quarterly Journal of Economics, 124", em: true },
       { text: "(3), 1095–1131. https://doi.org/10.1162/qjec.2009.124.3.1095" },
+    ],
+  },
+  {
+    id: "harris-1954",
+    parts: [
+      {
+        text: "Harris, C. D. (1954). The market as a factor in the localization of industry in the United States. ",
+      },
+      { text: "Annals of the Association of American Geographers, 44", em: true },
+      { text: "(4), 315–348. https://doi.org/10.1080/00045605409352140" },
     ],
   },
   {

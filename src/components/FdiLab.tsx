@@ -49,6 +49,7 @@ import { FtaDock, FtaStage, useFtaState } from "@/components/FtaLab";
 import { MultiDistDock, MultiDistStage, useMultiDistState } from "@/components/MultiDistLab";
 import { CbaDock, CbaStage, useCbaState } from "@/components/CbaLab";
 import { FtaGeDock, FtaGeStage, useFtaGeState } from "@/components/FtaGeLab";
+import { RegionDock, RegionStage, useRegionState } from "@/components/RegionLab";
 
 export type LabPanel =
   | "coef"
@@ -61,7 +62,8 @@ export type LabPanel =
   | "multi"
   | "fta"
   | "ftage"
-  | "cba";
+  | "cba"
+  | "region";
 
 function num(n: number, digits = 2): string {
   return fmt(n, digits);
@@ -180,6 +182,7 @@ export function useLabState() {
   const multi = useMultiDistState();
   const cba = useCbaState();
   const ftaGe = useFtaGeState();
+  const region = useRegionState();
   const [model, setModel] = useState(7);
   const [a, setA] = useState("JPN");
   const [b, setB] = useState("DEU");
@@ -297,6 +300,7 @@ export function useLabState() {
     multi,
     cba,
     ftaGe,
+    region,
     caseId,
     caseStep,
     setCase,
@@ -383,6 +387,7 @@ export function FdiStage({ lab, lead }: { lab: LabState; lead?: ReactNode }) {
       {lab.panel === "fta" ? <FtaStage f={lab.ftaLab} /> : null}
       {lab.panel === "ftage" ? <FtaGeStage g={lab.ftaGe} /> : null}
       {lab.panel === "cba" ? <CbaStage c={lab.cba} /> : null}
+      {lab.panel === "region" ? <RegionStage g={lab.region} /> : null}
       {lab.panel === "case" ? (
         <CaseFile
           key={lab.caseId}
@@ -1118,6 +1123,9 @@ export function FdiDock({ lab }: { lab: LabState }) {
         <Chip flat active={lab.panel === "cba"} onClick={() => lab.setPanel("cba")}>
           {tr("Chi phí–lợi ích", "Cost–benefit")}
         </Chip>
+        <Chip flat active={lab.panel === "region"} onClick={() => lab.setPanel("region")}>
+          {tr("Liên kết vùng", "Regional linkage")}
+        </Chip>
         <Chip flat active={lab.panel === "data"} onClick={() => lab.setPanel("data")}>
           {tr("Dữ liệu của bạn", "Your data")}
         </Chip>
@@ -1134,6 +1142,7 @@ export function FdiDock({ lab }: { lab: LabState }) {
       {lab.panel === "fta" ? <FtaDock f={lab.ftaLab} save={saveFile} /> : null}
       {lab.panel === "ftage" ? <FtaGeDock g={lab.ftaGe} save={saveFile} /> : null}
       {lab.panel === "cba" ? <CbaDock c={lab.cba} save={saveFile} /> : null}
+      {lab.panel === "region" ? <RegionDock g={lab.region} save={saveFile} /> : null}
       {lab.panel === "ppml" ? (
         <p className="text-sm text-muted">
           {tr(
@@ -1153,16 +1162,18 @@ export function FdiDock({ lab }: { lab: LabState }) {
                 ? "Linder (1961); Kogut & Singh (1988); Kaufmann, Kraay & Mastruzzi (2011); Melitz & Toubal (2014); Beugelsdijk et al. (2018); Phan & Do (2019)."
                 : lab.panel === "ftage"
                   ? "Anderson & van Wincoop (2003); Dekle, Eaton & Kortum (2007); Arkolakis, Costinot & Rodríguez-Clare (2012); Yotov et al. (2016); Correia et al. (2020)."
-                  : lab.panel === "cba"
-                    ? "Flyvbjerg et al. (2002, 2005); Disdier & Head (2008); Arrow et al. (2013); Boardman et al. (2018); Donaldson (2018)."
-                    : lab.panel === "fta"
-                      ? "Anderson & van Wincoop (2003); Santos Silva & Tenreyro (2006); Baier & Bergstrand (2007); Head & Mayer (2014); Yotov et al. (2016); Anderson & Yotov (2016); Correia et al. (2020)."
-                      : lab.panel === "data"
-                        ? tr(
-                            "Santos Silva và Tenreyro (2006). File chỉ được đọc trên máy này.",
-                            "Santos Silva and Tenreyro (2006). Files are read only on this device.",
-                          )
-                        : `${CITE_2019} ${tr("Bảng 6 · 16 đối tác, 2006–2015.", "Table 6 · 16 partners, 2006–2015.")}`}
+                  : lab.panel === "region"
+                    ? "Harris (1954); Anderson & van Wincoop (2003); Santos Silva & Tenreyro (2006); Dekle, Eaton & Kortum (2007); Donaldson & Hornbeck (2016); Donaldson (2018)."
+                    : lab.panel === "cba"
+                      ? "Flyvbjerg et al. (2002, 2005); Disdier & Head (2008); Arrow et al. (2013); Boardman et al. (2018); Donaldson (2018)."
+                      : lab.panel === "fta"
+                        ? "Anderson & van Wincoop (2003); Santos Silva & Tenreyro (2006); Baier & Bergstrand (2007); Head & Mayer (2014); Yotov et al. (2016); Anderson & Yotov (2016); Correia et al. (2020)."
+                        : lab.panel === "data"
+                          ? tr(
+                              "Santos Silva và Tenreyro (2006). File chỉ được đọc trên máy này.",
+                              "Santos Silva and Tenreyro (2006). Files are read only on this device.",
+                            )
+                          : `${CITE_2019} ${tr("Bảng 6 · 16 đối tác, 2006–2015.", "Table 6 · 16 partners, 2006–2015.")}`}
       </p>
     </div>
   );
