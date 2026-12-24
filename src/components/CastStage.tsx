@@ -66,15 +66,15 @@ export const HOLDERS: Holder[] = [
     name: "Minh Long",
     symbol: "mũ = 2",
     line: "Vũ trụ đi trước. Mũ khoảng cách đang khóa ở 2 (Newton, 1687/1999).",
-    src: `${import.meta.env.BASE_URL}cast/face/minh-long.webp`,
-    body: `${import.meta.env.BASE_URL}cast/minh-long.webp`,
+    src: `${import.meta.env.BASE_URL}cast/v3/minh-long-face.webp`,
+    body: `${import.meta.env.BASE_URL}cast/v3/minh-long.webp`,
     astro: `${import.meta.env.BASE_URL}cast/v2/minh-long-face.webp`,
     suit: `${import.meta.env.BASE_URL}cast/v2/minh-long.webp`,
-    alt: "Minh Long, jacket xanh, khăn rằn đỏ",
+    alt: "Minh Long, CEO, vest xanh đậm, cầm la bàn",
     en: {
       symbol: "exponent = 2",
       line: "The universe comes first. The distance exponent is locked at 2 (Newton, 1687/1999).",
-      alt: "Minh Long, blue jacket, red checked scarf",
+      alt: "Minh Long, CEO, navy suit, holding a compass",
     },
     room: "orbit",
     panel: null,
@@ -84,15 +84,15 @@ export const HOLDERS: Holder[] = [
     name: "Lan Chi",
     symbol: "γ",
     line: "γ không còn khóa ở 2. Tinbergen (1962) để γ được ước lượng.",
-    src: `${import.meta.env.BASE_URL}cast/face/lan-chi.webp`,
-    body: `${import.meta.env.BASE_URL}cast/lan-chi.webp`,
+    src: `${import.meta.env.BASE_URL}cast/v3/lan-chi-face.webp`,
+    body: `${import.meta.env.BASE_URL}cast/v3/lan-chi.webp`,
     astro: `${import.meta.env.BASE_URL}cast/v2/lan-chi-face.webp`,
     suit: `${import.meta.env.BASE_URL}cast/v2/lan-chi.webp`,
-    alt: "Lan Chi, jacket vàng, khăn rằn, loa",
+    alt: "Lan Chi, CMO, blazer đất nung, cầm loa",
     en: {
       symbol: "γ",
       line: "γ is no longer locked at 2. Tinbergen (1962) lets γ be estimated.",
-      alt: "Lan Chi, yellow jacket, checked scarf, megaphone",
+      alt: "Lan Chi, CMO, terracotta blazer, megaphone",
     },
     room: "trade",
     panel: null,
@@ -102,15 +102,15 @@ export const HOLDERS: Holder[] = [
     name: "Bảo Ngọc",
     symbol: "β = −0,38",
     line: "Km tới nhà máy. Xa hơn 10% đi kèm FDI thấp hơn khoảng 3,6%.",
-    src: `${import.meta.env.BASE_URL}cast/face/bao-ngoc.webp`,
-    body: `${import.meta.env.BASE_URL}cast/bao-ngoc.webp`,
+    src: `${import.meta.env.BASE_URL}cast/v3/bao-ngoc-face.webp`,
+    body: `${import.meta.env.BASE_URL}cast/v3/bao-ngoc.webp`,
     astro: `${import.meta.env.BASE_URL}cast/v2/bao-ngoc-face.webp`,
     suit: `${import.meta.env.BASE_URL}cast/v2/bao-ngoc.webp`,
-    alt: "Bảo Ngọc, jacket ô-liu, khoanh tay",
+    alt: "Bảo Ngọc, COO, sơ mi xanh nhạt, cầm máy tính bảng",
     en: {
       symbol: "β = −0.38",
       line: "Kilometres to the factory. 10% farther goes with about 3.6% less FDI.",
-      alt: "Bảo Ngọc, olive jacket, arms folded",
+      alt: "Bảo Ngọc, COO, light blue shirt, holding a tablet",
     },
     room: "lab",
     panel: "sim",
@@ -120,15 +120,15 @@ export const HOLDERS: Holder[] = [
     name: "Thu Hà",
     symbol: "0,45 · FTA",
     line: "Vốn năm trước. Có FTA: ngắn hạn khoảng +174,6%, dài hạn khoảng +527,4%.",
-    src: `${import.meta.env.BASE_URL}cast/face/thu-ha.webp`,
-    body: `${import.meta.env.BASE_URL}cast/thu-ha.webp`,
+    src: `${import.meta.env.BASE_URL}cast/v3/thu-ha-face.webp`,
+    body: `${import.meta.env.BASE_URL}cast/v3/thu-ha.webp`,
     astro: `${import.meta.env.BASE_URL}cast/v2/thu-ha-face.webp`,
     suit: `${import.meta.env.BASE_URL}cast/v2/thu-ha.webp`,
-    alt: "Thu Hà, jacket đất nung, sổ cái",
+    alt: "Thu Hà, CFO, blazer be, ôm túi tiền",
     en: {
       symbol: "0.45 · FTA",
       line: "Last year's capital. With an FTA: about +174.6% in the short run, about +527.4% in the long run.",
-      alt: "Thu Hà, terracotta jacket, ledger",
+      alt: "Thu Hà, CFO, beige blazer, holding a money bag",
     },
     room: "lab",
     panel: "sim",
@@ -138,15 +138,15 @@ export const HOLDERS: Holder[] = [
     name: "Gia Hân",
     symbol: "FDI = 0",
     line: "OLS bỏ năm vốn bằng không. PPML giữ cả mẫu (Santos Silva & Tenreyro, 2006).",
-    src: `${import.meta.env.BASE_URL}cast/face/gia-han.webp`,
-    body: `${import.meta.env.BASE_URL}cast/gia-han.webp`,
+    src: `${import.meta.env.BASE_URL}cast/v3/gia-han-face.webp`,
+    body: `${import.meta.env.BASE_URL}cast/v3/gia-han.webp`,
     astro: `${import.meta.env.BASE_URL}cast/v2/gia-han-face.webp`,
     suit: `${import.meta.env.BASE_URL}cast/v2/gia-han.webp`,
-    alt: "Gia Hân, jacket tím, kẹp hồ sơ",
+    alt: "Gia Hân, thư ký hội đồng, sơ mi xanh rêu, kẹp hồ sơ",
     en: {
       symbol: "FDI = 0",
       line: "OLS drops years with zero capital. PPML keeps the whole sample (Santos Silva & Tenreyro, 2006).",
-      alt: "Gia Hân, purple jacket, clipboard",
+      alt: "Gia Hân, board secretary, sage shirt, clipboard",
     },
     room: "lab",
     panel: "ppml",
@@ -200,7 +200,7 @@ export function HolderBar({
             <img
               src={suited ? person.astro : person.src}
               alt={suited ? tr(`${person.name}, trang phục phi hành gia`, `${person.name} in a spacesuit`) : say(person).alt}
-              className="aspect-[4/5] h-16 w-auto shrink-0 rounded-xl object-cover object-center"
+              className="aspect-square h-16 w-auto shrink-0 rounded-xl bg-[#f1e8de] object-contain"
             />
             <div className="min-w-0">
               <p className="font-serif text-lg leading-tight text-amber">{say(person).symbol}</p>
@@ -245,7 +245,7 @@ export function CastStage({
       <div className="mx-auto max-w-lg px-4 pt-3">
         <div role="group" aria-label={tr("Trang phục", "Outfit")} className="noir-track flex rounded-full p-1">
           {[
-            { on: false, vi: "Trang phục thường", en: "Everyday" },
+            { on: false, vi: "Trang phục công sở", en: "Office wear" },
             { on: true, vi: "Trang phục vũ trụ", en: "Spacesuits" },
           ].map((o) => (
             <button
@@ -271,7 +271,7 @@ export function CastStage({
           )}
           width={688}
           height={384}
-          className="h-44 w-full rounded-[22px] object-cover shadow-[inset_0_0_0_1px_rgba(255,255,255,0.08),0_26px_34px_-22px_rgba(0,0,0,0.95)] sm:h-56"
+          className="aspect-[43/24] h-auto w-full rounded-[22px] object-cover shadow-[inset_0_0_0_1px_rgba(255,255,255,0.08),0_26px_34px_-22px_rgba(0,0,0,0.95)] sm:h-56"
         />
       </div>
       <div className="mx-auto grid max-w-lg grid-cols-2 gap-3 px-4 pt-3">
@@ -318,8 +318,7 @@ export function CastStage({
                   alt={suited ? tr(`${person.name}, trang phục phi hành gia`, `${person.name} in a spacesuit`) : say(person).alt}
                   loading="lazy"
                   className={
-                    "h-44 w-24 shrink-0 rounded-card bg-[#f4ede1] object-bottom " +
-                    (suited ? "object-cover" : "object-contain")
+                    "h-44 w-24 shrink-0 rounded-card bg-[#f4ede1] object-contain object-bottom"
                   }
                 />
                 <span className="min-w-0">
@@ -364,7 +363,7 @@ function Advisor({
     >
       <img src={src} alt={src === person.suit ? tr(`${person.name}, trang phục phi hành gia`, `${person.name} in a spacesuit`) : say(person).alt} className={
           "h-60 w-full bg-[#f1e8de] sm:h-72 " +
-          (src === person.suit ? "object-cover object-[center_20%]" : "object-contain object-bottom")
+          "object-contain object-bottom"
         }
       />
       <span className="block px-3 pt-2.5 pb-3">
@@ -393,7 +392,7 @@ export function Crew() {
               src={c.src}
               alt={tr(`${c.name}, trang phục phi hành gia`, `${c.name} in a spacesuit`)}
               loading="lazy"
-              className="aspect-[4/5] w-full rounded-lg bg-[#f4ede1] object-cover"
+              className="aspect-square w-full rounded-lg bg-[#f4ede1] object-contain"
             />
             <span className="mt-1 block truncate text-xs text-muted">{c.name}</span>
           </li>

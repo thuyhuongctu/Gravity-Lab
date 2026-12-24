@@ -50,6 +50,8 @@ import { MultiDistDock, MultiDistStage, useMultiDistState } from "@/components/M
 import { CbaDock, CbaStage, useCbaState } from "@/components/CbaLab";
 import { FtaGeDock, FtaGeStage, useFtaGeState } from "@/components/FtaGeLab";
 import { RegionDock, RegionStage, useRegionState } from "@/components/RegionLab";
+import { ProDockNote, ProGate, ProStatus, useProAccess } from "@/components/ProGate";
+import { isProPanel } from "@/lib/pro-gate";
 
 export type LabPanel =
   | "coef"
@@ -75,6 +77,17 @@ function pct(n: number): string {
 }
 
 /** A chip: a white clay pill when on; flat inside a track, raised on its own. */
+function ProMark({ open }: { open: boolean }) {
+  return (
+    <span
+      className="ms-1 align-super text-[10px] font-semibold text-amber-2"
+      aria-label={open ? "Pro" : tr("Pro, cần mã", "Pro, code needed")}
+    >
+      {open ? "Pro" : "🔒"}
+    </span>
+  );
+}
+
 function Chip({
   active,
   onClick,
@@ -183,6 +196,7 @@ export function useLabState() {
   const cba = useCbaState();
   const ftaGe = useFtaGeState();
   const region = useRegionState();
+  const pro = useProAccess();
   const [model, setModel] = useState(7);
   const [a, setA] = useState("JPN");
   const [b, setB] = useState("DEU");
@@ -301,6 +315,7 @@ export function useLabState() {
     cba,
     ftaGe,
     region,
+    pro,
     caseId,
     caseStep,
     setCase,
@@ -352,7 +367,17 @@ export function useLabState() {
 
 export type LabState = ReturnType<typeof useLabState>;
 
+const PRO_TITLE: Partial<Record<LabPanel, () => string>> = {
+  culture: () => tr("Văn hóa Hofstede", "Hofstede culture"),
+  multi: () => tr("Nhiều chiều khoảng cách", "Many distances"),
+  fta: () => tr("Đánh giá FTA", "Evaluating FTAs"),
+  ftage: () => tr("FTA: trễ và phúc lợi", "FTAs: lags and welfare"),
+  cba: () => tr("Chi phí–lợi ích", "Cost–benefit"),
+  region: () => tr("Liên kết vùng", "Regional linkage"),
+};
+
 export function FdiStage({ lab, lead }: { lab: LabState; lead?: ReactNode }) {
+  const locked = isProPanel(lab.panel) && !lab.pro.open;
   return (
     <div className="flex h-full flex-col gap-4 overflow-y-auto p-4">
       {lead}
@@ -382,12 +407,13 @@ export function FdiStage({ lab, lead }: { lab: LabState; lead?: ReactNode }) {
       {lab.panel === "ppml" ? <PpmlStage lab={lab} /> : null}
       {lab.panel === "data" ? <DataStage lab={lab} /> : null}
       {lab.panel === "sector" ? <SectorStage lab={lab} /> : null}
-      {lab.panel === "culture" ? <CultureStage c={lab.culture} /> : null}
-      {lab.panel === "multi" ? <MultiDistStage m={lab.multi} /> : null}
-      {lab.panel === "fta" ? <FtaStage f={lab.ftaLab} /> : null}
-      {lab.panel === "ftage" ? <FtaGeStage g={lab.ftaGe} /> : null}
-      {lab.panel === "cba" ? <CbaStage c={lab.cba} /> : null}
-      {lab.panel === "region" ? <RegionStage g={lab.region} /> : null}
+      {locked ? <ProGate pro={lab.pro} title={PRO_TITLE[lab.panel]!()} /> : null}
+      {lab.panel === "culture" && !locked ? <CultureStage c={lab.culture} /> : null}
+      {lab.panel === "multi" && !locked ? <MultiDistStage m={lab.multi} /> : null}
+      {lab.panel === "fta" && !locked ? <FtaStage f={lab.ftaLab} /> : null}
+      {lab.panel === "ftage" && !locked ? <FtaGeStage g={lab.ftaGe} /> : null}
+      {lab.panel === "cba" && !locked ? <CbaStage c={lab.cba} /> : null}
+      {lab.panel === "region" && !locked ? <RegionStage g={lab.region} /> : null}
       {lab.panel === "case" ? (
         <CaseFile
           key={lab.caseId}
@@ -1089,6 +1115,7 @@ function SectorStage({ lab }: { lab: LabState }) {
 }
 
 export function FdiDock({ lab }: { lab: LabState }) {
+  const locked = isProPanel(lab.panel) && !lab.pro.open;
   return (
     <div className="flex flex-col gap-4 p-4 pb-8">
       <div
@@ -1110,21 +1137,27 @@ export function FdiDock({ lab }: { lab: LabState }) {
         </Chip>
         <Chip flat active={lab.panel === "culture"} onClick={() => lab.setPanel("culture")}>
           {tr("Văn hóa Hofstede", "Hofstede culture")}
+          <ProMark open={lab.pro.open} />
         </Chip>
         <Chip flat active={lab.panel === "multi"} onClick={() => lab.setPanel("multi")}>
           {tr("Nhiều chiều khoảng cách", "Many distances")}
+          <ProMark open={lab.pro.open} />
         </Chip>
         <Chip flat active={lab.panel === "fta"} onClick={() => lab.setPanel("fta")}>
           {tr("Đánh giá FTA", "Evaluating FTAs")}
+          <ProMark open={lab.pro.open} />
         </Chip>
         <Chip flat active={lab.panel === "ftage"} onClick={() => lab.setPanel("ftage")}>
           {tr("FTA: trễ và phúc lợi", "FTAs: lags and welfare")}
+          <ProMark open={lab.pro.open} />
         </Chip>
         <Chip flat active={lab.panel === "cba"} onClick={() => lab.setPanel("cba")}>
           {tr("Chi phí–lợi ích", "Cost–benefit")}
+          <ProMark open={lab.pro.open} />
         </Chip>
         <Chip flat active={lab.panel === "region"} onClick={() => lab.setPanel("region")}>
           {tr("Liên kết vùng", "Regional linkage")}
+          <ProMark open={lab.pro.open} />
         </Chip>
         <Chip flat active={lab.panel === "data"} onClick={() => lab.setPanel("data")}>
           {tr("Dữ liệu của bạn", "Your data")}
@@ -1137,12 +1170,14 @@ export function FdiDock({ lab }: { lab: LabState }) {
       {lab.panel === "sim" ? <SimDock lab={lab} /> : null}
       {lab.panel === "data" ? <DataDock lab={lab} /> : null}
       {lab.panel === "sector" ? <SectorBars mode={lab.fdiMode} setMode={lab.setFdiMode} /> : null}
-      {lab.panel === "culture" ? <CultureDock c={lab.culture} /> : null}
-      {lab.panel === "multi" ? <MultiDistDock m={lab.multi} /> : null}
-      {lab.panel === "fta" ? <FtaDock f={lab.ftaLab} save={saveFile} /> : null}
-      {lab.panel === "ftage" ? <FtaGeDock g={lab.ftaGe} save={saveFile} /> : null}
-      {lab.panel === "cba" ? <CbaDock c={lab.cba} save={saveFile} /> : null}
-      {lab.panel === "region" ? <RegionDock g={lab.region} save={saveFile} /> : null}
+      {locked ? <ProDockNote /> : null}
+      {isProPanel(lab.panel) && !locked ? <ProStatus pro={lab.pro} /> : null}
+      {lab.panel === "culture" && !locked ? <CultureDock c={lab.culture} /> : null}
+      {lab.panel === "multi" && !locked ? <MultiDistDock m={lab.multi} /> : null}
+      {lab.panel === "fta" && !locked ? <FtaDock f={lab.ftaLab} save={saveFile} /> : null}
+      {lab.panel === "ftage" && !locked ? <FtaGeDock g={lab.ftaGe} save={saveFile} /> : null}
+      {lab.panel === "cba" && !locked ? <CbaDock c={lab.cba} save={saveFile} /> : null}
+      {lab.panel === "region" && !locked ? <RegionDock g={lab.region} save={saveFile} /> : null}
       {lab.panel === "ppml" ? (
         <p className="text-sm text-muted">
           {tr(
