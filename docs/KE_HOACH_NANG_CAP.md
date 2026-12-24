@@ -21,8 +21,8 @@ thể chế, kinh tế.
 | Giai đoạn | Nội dung | Trạng thái |
 |---|---|---|
 | **1. Khoảng cách văn hóa (Hofstede)** | Bài riêng trong phòng FDI: chọn chiều Hofstede, tính chỉ số Kogut–Singh từng bước, xem thứ hạng đối tác đổi khi đổi chiều, đặt khoảng cách địa lý và văn hóa trên hai trục riêng, đưa chỉ số vào phương trình trọng lực; hướng dẫn tự tính bằng Excel, Stata. | **Đã làm** |
-| **2. Ngôn ngữ** | Biến chung ngôn ngữ chính thức đã có trong bài 1. Mở rộng: ngôn ngữ mẹ đẻ, ngôn ngữ được nói, phiên dịch (Melitz & Toubal, 2014); dữ liệu CEPII. | Kế tiếp |
-| **3. Khoảng cách thể chế và kinh tế** | Tương tự bài 1, với WGI và chênh lệch GDP bình quân đầu người; so sánh với Phan & Do (2019). | Kế tiếp |
+| **2. Ngôn ngữ** | Phần «Nhiều chiều khoảng cách» trong phòng FDI: chung ngôn ngữ chính thức, ngôn ngữ nói (CSL) và ngôn ngữ mẹ đẻ (CNL) theo CEPII (Melitz & Toubal, 2014), giấy phép Etalab 2.0. | **Đã làm** |
+| **3. Khoảng cách thể chế và kinh tế** | Cùng phần trên: Kogut–Singh trên sáu chỉ số WGI 2024 và \|ln GDP/người (PPP) 2024\| từ World Bank; đủ 17 nền kinh tế (WDI không có GDP Đài Loan). Bật, tắt từng chiều để xem thứ hạng đổi; ma trận tương quan cho thấy thể chế và kinh tế đi cùng nhau (0,81), gợi ý vì sao hệ số thể chế trong Phan & Do (2019, Bảng 6) mất ý nghĩa. | **Đã làm** |
 | **4. Gravity cấu trúc cho chính sách thương mại** | Phần «Đánh giá FTA» trong phòng FDI: dữ liệu mô phỏng có β thật đã biết; so bốn cách ước lượng (OLS ngây thơ, OLS và PPML với hiệu ứng cố định xuất–năm, nhập–năm, PPML thêm cặp nước); chỉnh nội sinh, tỷ lệ số 0, độ nhiễu; chạy lặp 50 lần; tải CSV và mã Stata (ppmlhdfe); hướng dẫn làm với số liệu thật cho VJEPA, VKFTA, CPTPP, EVFTA, RCEP. Còn lại: biến trễ FTA và tác động cân bằng tổng thể. | **Đã làm** (phần 1) |
 | **5. Liên kết vùng và kinh tế vùng** | Mô hình trọng lực giữa các tỉnh (Đồng bằng sông Cửu Long), sức hút thị trường, tiếp cận; dữ liệu vận tải, lao động di cư. | 2027 |
 | **6. GIS, quy hoạch và viễn thám** | Khoảng cách theo đường bộ, đường thủy, thời gian đi lại thay cho đường chim bay; lớp bản đồ GeoJSON; ánh sáng ban đêm làm đại diện cho quy mô kinh tế cấp tỉnh. | 2027 |
