@@ -1,6 +1,6 @@
 # Kế hoạch nâng cấp Gravity Lab, 2027
 
-Cập nhật ngày 19/12/2026, theo góp ý của thầy Phan Anh Tú sau khi bản Google Play được duyệt.
+Cập nhật ngày 19/12/2026 (lộ trình cập nhật 24/12/2026), theo góp ý của thầy Phan Anh Tú sau khi bản Google Play được duyệt.
 
 ## Định hướng
 
@@ -27,7 +27,7 @@ thể chế, kinh tế.
 | **5. Liên kết vùng và kinh tế vùng** | Phần 1 xong trên số liệu mô phỏng (chưa có số liệu tỉnh thật): bài «Liên kết vùng», 8 tỉnh giả định bị sông chia đôi; trọng lực liên tỉnh có rào cản ranh giới, tiếp cận thị trường (Harris, 1954; Donaldson & Hornbeck, 2016), so sánh cầu và cao tốc bằng cân bằng tổng thể. Còn lại khi có số liệu: GRDP, dân số Tổng cục Thống kê; vận tải, di cư. | **Phần 1** |
 | **6. GIS, quy hoạch và viễn thám** | Phần 1 xong trong cùng bài: khoảng cách đường ngắn nhất trên mạng lưới (Floyd–Warshall) so với đường chim bay, cho thấy đường chim bay làm lệch hệ số khoảng cách. Còn lại: đường thủy, thời gian đi lại, lớp GeoJSON, ánh sáng ban đêm. | **Phần 1** |
 | **7. Phân tích chi phí – lợi ích (CBA)** | Phần «Chi phí–lợi ích» trong phòng FDI: dự án hành lang thương mại giả định; lợi ích gồm chi phí tiết kiệm cho thương mại có sẵn và thương mại tăng thêm theo mô hình trọng lực (quy tắc một nửa); NPV, EIRR, B/C, hoàn vốn có chiết khấu; biểu đồ dòng tiền, biểu đồ lốc xoáy, giá trị chuyển đổi; chậm tiến độ, đội vốn, hệ số chuyển đổi; minh họa lỗi tính trùng; tải CSV và hướng dẫn Excel. Phần 2: phân tích rủi ro Monte Carlo (2.000 kịch bản, phân phối tam giác lệch về phía xấu cho đội vốn, thiếu lưu lượng, chậm tiến độ; NPV kỳ vọng, P10/P50/P90, xác suất NPV âm) và bảng «ai được, ai mất» giữa doanh nghiệp ba tỉnh, ngân sách tỉnh và trung ương. | **Đã làm** |
-| **8. Gắn với luận văn thạc sĩ** | Liên kết các bài với luận văn của Đỗ Thùy Hương trên trang cá nhân; bộ dữ liệu và mã mẫu cho học viên. | Song song |
+| **8. Gắn với luận án tiến sĩ** | Chưa làm, để sau. Liên kết các bài với luận án tiến sĩ của Đỗ Thùy Hương (Đại học Cần Thơ) trên trang cá nhân; bộ dữ liệu và mã mẫu cho học viên. Làm khi chị Hương cho biết phần nào của luận án được đưa vào app và số liệu nào được công bố. | **Để sau** |
 
 ## Bản giảng dạy và bản thương mại
 
