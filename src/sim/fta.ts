@@ -42,6 +42,8 @@ export type FtaSettings = {
   /** Size of the multiplicative error; smaller flows are noisier (heteroskedasticity). 0 = no noise. */
   noise: number;
   seed: number;
+  /** Extra coefficient on an FTA already in force in the previous period (four years earlier): phase-in. */
+  lagBeta?: number;
 };
 
 export const DEFAULT_FTA: FtaSettings = { beta: 0.5, endo: 0.6, zeros: 0.1, noise: 0.8, seed: 7 };
@@ -84,6 +86,11 @@ export function ftaIn(i: number, j: number, t: number): 0 | 1 {
     : 0;
 }
 
+/** 1 if the FTA was already in force in the previous period (four years earlier). */
+export function ftaLag(i: number, j: number, t: number): 0 | 1 {
+  return t > 0 ? ftaIn(i, j, t - 1) : 0;
+}
+
 function ftaEver(i: number, j: number): boolean {
   return FTAS.some((f) => (f.a === i && f.b === j) || (f.a === j && f.b === i));
 }
@@ -122,6 +129,7 @@ export function simulate(s: FtaSettings): Obs[] {
           -TRUE_GAMMA * Math.log(D[i]![j]!) -
             (i === j ? 0 : TRUE_BORDER) +
             s.beta * ftaIn(i, j, t) +
+            (s.lagBeta ?? 0) * ftaLag(i, j, t) +
             nu[i]![j]! +
             (i !== j && ftaEver(i, j) ? s.endo : 0),
         ),
@@ -266,7 +274,7 @@ function clusterSE(
   });
 }
 
-type Est = { b: number[]; se: number[] };
+export type Est = { b: number[]; se: number[] };
 
 function olsSparse(rows: SRow[], k: number, y: number[], cluster: number[], cols: number[]): Est {
   const w = y.map(() => 1);
@@ -371,43 +379,54 @@ export function estimateAll(panel: Obs[]): SpecResult[] {
     res.push({ id: "ppmlfe", n: panel.length, beta: e.b[0]!, se: e.se[0]!, gamma: -e.b[1]! });
   }
 
-  // 4. Pair effects (all N² pairs), exporter-time and importer-time effects from the second period on, FTA.
+  // 4. Pair effects, exporter-time and importer-time effects, FTA.
   {
-    const kE = N * (T - 1);
-    const kI = (N - 1) * (T - 1);
-    const k = N * N + kE + kI + 1;
-    const rows = panel.map((o) => {
-      const idx = [pairOf(o)];
-      if (o.t > 0) {
-        idx.push(N * N + o.i * (T - 1) + (o.t - 1));
-        if (o.j !== 0) idx.push(N * N + kE + (o.j - 1) * (T - 1) + (o.t - 1));
-      }
-      return { idx: [...idx, k - 1], val: [...idx.map(() => 1), o.fta] };
-    });
-    // A pair with no recorded trade in any period has no information; leave it out as ppmlhdfe does.
-    const live = new Set(panel.filter((o) => o.trade > 0).map(pairOf));
-    const keep = panel.map((o, n) => (live.has(pairOf(o)) ? n : -1)).filter((n) => n >= 0);
-    const idMap = new Map<number, number>();
-    const rr = keep.map((n) => {
-      const r = rows[n]!;
-      return {
-        idx: r.idx.map((c) => {
-          if (!idMap.has(c)) idMap.set(c, idMap.size);
-          return idMap.get(c)!;
-        }),
-        val: r.val,
-      };
-    });
-    const e = ppmlSparse(
-      rr,
-      idMap.size,
-      keep.map((n) => panel[n]!.trade),
-      keep.map((n) => pairOf(panel[n]!)),
-      [idMap.get(k - 1)!],
-    );
-    res.push({ id: "pair", n: keep.length, beta: e.b[0]!, se: e.se[0]! });
+    const e = pairFE(panel, (o) => [o.fta]);
+    res.push({ id: "pair", n: e.n, beta: e.b[0]!, se: e.se[0]! });
   }
   return res;
+}
+
+/**
+ * PPML with pair effects (all N² pairs) and exporter-time and importer-time effects from the second
+ * period on, plus the regressors `regs` returns for each observation. Pairs with no recorded trade
+ * in any period carry no information and are left out, as ppmlhdfe does.
+ */
+export function pairFE(panel: Obs[], regs: (o: Obs) => number[]): Est & { n: number } {
+  const pairOf = (o: Obs) => o.i * N + o.j;
+  const kE = N * (T - 1);
+  const kI = (N - 1) * (T - 1);
+  const nx = regs(panel[0]!).length;
+  const xcols = Array.from({ length: nx }, (_, m) => N * N + kE + kI + m);
+  const rows = panel.map((o) => {
+    const idx = [pairOf(o)];
+    if (o.t > 0) {
+      idx.push(N * N + o.i * (T - 1) + (o.t - 1));
+      if (o.j !== 0) idx.push(N * N + kE + (o.j - 1) * (T - 1) + (o.t - 1));
+    }
+    return { idx: [...idx, ...xcols], val: [...idx.map(() => 1), ...regs(o)] };
+  });
+  const live = new Set(panel.filter((o) => o.trade > 0).map(pairOf));
+  const keep = panel.map((o, n) => (live.has(pairOf(o)) ? n : -1)).filter((n) => n >= 0);
+  const idMap = new Map<number, number>();
+  const rr = keep.map((n) => {
+    const r = rows[n]!;
+    return {
+      idx: r.idx.map((c) => {
+        if (!idMap.has(c)) idMap.set(c, idMap.size);
+        return idMap.get(c)!;
+      }),
+      val: r.val,
+    };
+  });
+  const e = ppmlSparse(
+    rr,
+    idMap.size,
+    keep.map((n) => panel[n]!.trade),
+    keep.map((n) => pairOf(panel[n]!)),
+    xcols.map((c) => idMap.get(c)!),
+  );
+  return { ...e, n: keep.length };
 }
 
 /** Percentage change in trade between members implied by a coefficient: (e^β − 1) × 100. */
