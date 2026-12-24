@@ -154,33 +154,38 @@ export function CultureStage({ c }: { c: CultureState }) {
             </p>
           </div>
 
-          <div className="noir-card overflow-x-auto rounded-[22px] px-4 py-3.5">
+          <div className="noir-card rounded-[22px] px-3 py-3.5 sm:px-4">
             <p className="text-xs text-mist">
               {tr(
                 `Tính tay: Việt Nam và ${nameOf(c.partner)}`,
                 `By hand: Vietnam and ${nameOf(c.partner)}`,
               )}
             </p>
-            <table className="mt-2 w-full min-w-[28rem] text-sm tabular-nums">
+            <table className="mt-2 w-full text-xs tabular-nums sm:text-sm">
               <thead className="text-xs text-mist">
                 <tr>
                   <th className="py-1 text-left font-medium">{tr("Chiều", "Dimension")}</th>
-                  <th className="text-right font-medium">VN</th>
-                  <th className="text-right font-medium">{c.partner}</th>
-                  <th className="text-right font-medium">{tr("Chênh", "Gap")}</th>
-                  <th className="text-right font-medium">Vₖ</th>
-                  <th className="text-right font-medium">{tr("Chênh²/Vₖ", "Gap²/Vₖ")}</th>
+                  <th className="ps-2 text-right font-medium whitespace-nowrap">VN</th>
+                  <th className="ps-2 text-right font-medium whitespace-nowrap">{c.partner}</th>
+                  <th className="ps-2 text-right font-medium whitespace-nowrap">
+                    {tr("Chênh", "Gap")}
+                  </th>
+                  <th className="ps-2 text-right font-medium whitespace-nowrap">Vₖ</th>
+                  <th className="ps-2 text-right font-medium whitespace-nowrap">
+                    <span className="hidden sm:inline">{tr("Chênh²/Vₖ", "Gap²/Vₖ")}</span>
+                    <span className="sm:hidden">²/Vₖ</span>
+                  </th>
                 </tr>
               </thead>
               <tbody className="text-paper">
                 {pair.terms.map((t) => (
                   <tr key={t.dim}>
-                    <td className="py-1">{dimName(t.dim)}</td>
-                    <td className="text-right">{score(vn, t.dim)}</td>
-                    <td className="text-right">{score(pc, t.dim)}</td>
-                    <td className="text-right">{t.gap}</td>
-                    <td className="text-right">{fmt(t.v, 1)}</td>
-                    <td className="text-right">{fmt(t.term, 3)}</td>
+                    <td className="py-1 pe-1 leading-snug">{dimName(t.dim)}</td>
+                    <td className="ps-2 text-right whitespace-nowrap">{score(vn, t.dim)}</td>
+                    <td className="ps-2 text-right whitespace-nowrap">{score(pc, t.dim)}</td>
+                    <td className="ps-2 text-right whitespace-nowrap">{t.gap}</td>
+                    <td className="ps-2 text-right whitespace-nowrap">{fmt(t.v, 1)}</td>
+                    <td className="ps-2 text-right whitespace-nowrap">{fmt(t.term, 3)}</td>
                   </tr>
                 ))}
               </tbody>
@@ -196,6 +201,14 @@ export function CultureStage({ c }: { c: CultureState }) {
                 </tr>
               </tfoot>
             </table>
+            {c.dims.length < 6 ? (
+              <p className="mt-2 text-xs text-mist">
+                {tr(
+                  `Đang tính trên ${c.dims.length} chiều. Kogut và Singh (1988) dùng bốn chiều gốc; Hofstede có sáu chiều: bật thêm «Định hướng dài hạn» và «Thỏa mãn – kiềm chế» ở khung chọn chiều.`,
+                  `Computed on ${c.dims.length} dimensions. Kogut and Singh (1988) used the original four; Hofstede has six: add «Long-term orientation» and «Indulgence» in the dimension picker.`,
+                )}
+              </p>
+            ) : null}
           </div>
 
           <TwoDistances rank={rank} partner={c.partner} onPick={c.setPartner} />
