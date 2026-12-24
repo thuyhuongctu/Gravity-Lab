@@ -74,6 +74,7 @@ export function ProSection({ onRoom }: { onRoom: (room: "lab", panel: "data") =>
     ["Bộ dữ liệu FDI đã làm sạch + codebook + Stata .do", "Cleaned FDI panel + codebook + Stata .do", true],
     ["PPML trên dữ liệu của bạn", "PPML on your own data", true],
     ["Bản nháp kết quả Word và LaTeX", "Results draft in Word and LaTeX", true],
+    ["Bài nâng cấp: Hofstede, nhiều chiều khoảng cách, FTA, chi phí–lợi ích, liên kết vùng (email + mã lớp)", "Upgraded lessons: Hofstede, many distances, FTAs, cost–benefit, regional linkage (email + class code)", true],
   ];
   const sample = `${import.meta.env.BASE_URL}samples/gravity-lab-sample-draft.docx`;
 
@@ -153,7 +154,7 @@ export function ProSection({ onRoom }: { onRoom: (room: "lab", panel: "data") =>
                 <div className="noir-track rounded-2xl p-3 ring-2 ring-teal"><p className="text-xs text-muted">{tr("Theo năm · ≈ 33.000đ/tháng", "Annual · ≈ 33.000đ/mo")}</p><p className="font-serif text-xl">399.000đ</p></div>
               </div>
               <p className="text-sm leading-relaxed">
-                {tr("Mọi thứ ở trên vẫn miễn phí trên web. Sinh viên dùng email .edu.vn được giảm giá trên Android.", "Everything above stays free on the web. Students with a .edu.vn email get a discount on Android.")}
+                {tr("Các dòng có dấu ✓ ở cột Học vẫn miễn phí trên web. Bài nâng cấp mở bằng email và mã lớp BizOn có gói Gravity Lab. Sinh viên dùng email .edu.vn được giảm giá trên Android.", "Rows ticked under Learn stay free on the web. Upgraded lessons open with an email and a BizOn class code that includes Gravity Lab. Students with a .edu.vn email get a discount on Android.")}
               </p>
             </>
           )}
