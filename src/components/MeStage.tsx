@@ -21,6 +21,7 @@ import { setLang, setTheme, tr } from "@/lib/prefs";
 import { usePrefs } from "@/lib/use-prefs";
 import { ProSection } from "@/components/ProSection";
 import { PLAY_APP } from "@/lib/play-app";
+import { StoreLinks } from "@/components/StoreLinks";
 
 const ISSUES_URL = "https://github.com/thuyhuongctu/Gravity-Lab/issues";
 
@@ -472,6 +473,7 @@ export function MeStage({
               </button>
             }
           />
+          <StoreLinks />
         </section>
       </div>
     </div>

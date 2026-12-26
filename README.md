@@ -12,6 +12,8 @@
 ![Licence](https://img.shields.io/badge/licence-proprietary-lightgrey)
 
 **[Open the app](https://gravity.bizonland.com/)** ·
+[Google Play](https://play.google.com/store/apps/details?id=io.github.thuyhuongctu.gravitylab) ·
+[Microsoft Store](https://apps.microsoft.com/detail/9NW2Q9V7B5F9) ·
 [Trailer](https://gravity.bizonland.com/trailer/gravity-lab-trailer.mp4) ·
 [Cite](#how-to-cite) ·
 [Features](#whats-inside) ·

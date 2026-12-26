@@ -1,5 +1,6 @@
 import { tr } from "@/lib/prefs";
 import { forPlay } from "@/lib/play-app";
+import { StoreLinks } from "@/components/StoreLinks";
 
 /** About the app and its two authors, and what the app does with the reader's data (nothing leaves the device). */
 export function About() {
@@ -105,6 +106,7 @@ export function About() {
               "Lumina, your teaching assistant, is modelled on T'Huong’s clay figurine.",
             )}
           </p>
+          <StoreLinks />
         </div>
         <div className="noir-card rounded-[26px] p-5 sm:p-6">
           <p id="privacy-h" className="kicker text-amber">
