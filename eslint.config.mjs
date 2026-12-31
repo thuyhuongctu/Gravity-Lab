@@ -12,6 +12,8 @@ export default tseslint.config(
       "dist/**",
       ".output/**",
       "node_modules/**",
+      // the same file in every app repository; kept identical there, not linted here
+      "public/ban-do-chim.js",
       // copied verbatim from jemappellehuong.com (assets/js/tuyet-roi.js); kept identical there, not linted here
       "public/tuyet-roi.js",
       "public/phao-hoa.js",
