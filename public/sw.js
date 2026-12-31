@@ -7,6 +7,8 @@ const SHELL = [
   "./icons/icon-192.png",
   "./icons/icon-512.png",
   "./tuyet-roi.js",
+  "./phao-hoa.js",
+  "./ba-be-don-xuan-2027-v1.webp",
 ];
 
 self.addEventListener("install", (event) => {
